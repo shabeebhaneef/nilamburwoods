@@ -490,6 +490,31 @@ for (const pr of projects) {
   });
 }
 
+// ───────────────────────────── Project index ─────────────────────────────
+// Lists only published projects (draft: false), in projects.json order (registered completion date).
+// While none are published the page shows a short message and stays noindex and out of the sitemap.
+const published = projects.filter(pr => !pr.draft);
+const monthYear = iso => iso ? new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
+add({
+  url: '/furnishing/', title: 'Furnishing a new flat in Thiruvananthapuram',
+  desc: 'Furniture for flats nearing handover in Thiruvananthapuram, project by project: packages, a handover checklist and partner showrooms. Nilambur Woods is not affiliated with any builder.',
+  noindex: published.length === 0,
+  draft: published.length === 0,
+  build() {
+    const list = published.length
+      ? `<div class="cards">
+${published.map(pr => `    <div class="card"><p class="eyebrow">${esc(pr.locality.replace(/, Thiruvananthapuram$/, ''))}</p><h3>${esc(pr.name)}</h3><p>Registered completion: ${esc(monthYear(pr.handoverISO))}</p><div class="btn-row"><a class="btn ghost" href="/furnishing/${pr.slug}/">Furnishing for ${esc(pr.name)}</a></div></div>`).join('\n')}
+  </div>
+  <p class="notice">Completion dates are the dates registered with K-RERA. Builders can extend them. Nilambur Woods is not affiliated with any of these builders or projects; the names are used only to say where the flats are.</p>`
+      : `<p>Project pages are being prepared. Tell us your project and handover month on WhatsApp and we will plan the furniture with you.</p>`;
+    return hero('New flats', 'Furnishing a new flat', 'Getting the keys to a new flat soon? Find your project, see the packages and plan the furniture before handover.', ['<a href="/packages/">Flat packages</a>']) + `
+<section class="section"><div class="container">
+  ${list}
+  <p>Your project is not listed? The <a href="/packages/">1, 2 and 3 BHK packages</a> work for any flat.</p>
+</div></section>` + cta('furnishing-index', 'Furnishing a new flat?', 'Tell us the project and the handover month.', "Hi, I'm furnishing a new flat. Can you help?");
+  },
+});
+
 // ───────────────────────────── Write files ─────────────────────────────
 for (const pg of pages) {
   currentPage = pg.url;
