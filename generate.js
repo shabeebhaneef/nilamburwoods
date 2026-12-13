@@ -27,7 +27,7 @@ function waLink(title) {
   const msg = encodeURIComponent(
     `Hi, I'm interested in the "${title}" listed on Nilamburwoods. Please share more details.`
   );
-  return `https://wa.me/918237084084?text=${msg}`;
+  return `https://wa.me/919567974697?text=${msg}`;
 }
 
 function youtubeId(url) {
@@ -139,7 +139,7 @@ const cardsHtml = listings.length > 0
   ? listings.map(p => buildCard(p)).join('\n')
   : `<div class="listings-empty">
        <p>No furniture listed at the moment.</p>
-       <p>Check back soon or <a href="https://wa.me/918237084084" style="color:var(--teak);font-weight:600;">contact us on WhatsApp</a>.</p>
+       <p>Check back soon or <a href="https://wa.me/919567974697" style="color:var(--teak);font-weight:600;">contact us on WhatsApp</a>.</p>
      </div>`;
 
 html = html.replace('<!-- PROPERTY_CARDS_PLACEHOLDER -->', cardsHtml);
