@@ -205,7 +205,7 @@ add({
 // ───────────────────────────── Showrooms ─────────────────────────────
 add({
   url: '/showrooms/', title: 'Partner showrooms in Thiruvananthapuram',
-  desc: 'Visit the Nilambur Woods partner showrooms: Home Vibes Furniture & Interiors in Powdikonam and a second showroom in Kazhakkoottam. Address, hours and directions.',
+  desc: 'Visit the Nilambur Woods partner showrooms: Home Vibes Furniture & Interiors in Powdikonam and a Kazhakkoottam partner. Call us to visit or to arrange everything by phone.',
   build() {
     return hero('Partner showrooms', 'Partner showrooms', 'Real places you can visit. See the piece, then decide.') + `
 <section class="section"><div class="container">
@@ -223,12 +223,10 @@ add({
     </div>
     <div class="card">
       <p class="eyebrow">Showroom 2</p>
-      <h3>${todo('showroom name')}</h3>
-      <p><strong>Area:</strong> Kazhakkoottam, Thiruvananthapuram</p>
-      <p><strong>Address:</strong> ${todo('full address')}</p>
-      <p><strong>Hours:</strong> ${todo('hours; the hub says they match the Powdikonam hours')}</p>
+      <h3>Kazhakkoottam partner</h3>
+      <p>This partner works online and by phone. Call or message us on +91 95679 74697 and we will arrange everything.</p>
       <div class="btn-row">
-        <a class="btn ghost" href="#" aria-disabled="true">Map link ${todo('Google Maps link')}</a>
+        <a class="btn wa" href="${wa('showroom-kazhakkoottam', "Hi, I'd like to know about the Kazhakkoottam partner.")}" target="_blank" rel="noopener">Message us</a>
       </div>
     </div>
   </div>
@@ -248,23 +246,21 @@ add({
 // ───────────────────────────── Delivery ─────────────────────────────
 add({
   url: '/delivery/', title: 'Delivery and assembly',
-  desc: 'How delivery works for furniture from Nilambur Woods partner showrooms: flat fee within 10 km, quoted beyond, extra charge when dismantling is needed.',
+  desc: 'How delivery works for furniture from Nilambur Woods partner showrooms: delivery is free, with any extra work for your home quoted by phone.',
   build() {
-    return hero('Delivery and assembly', 'Delivery and assembly', 'What delivery costs, what is included, and when it costs more. No surprises on the day.') + `
+    return hero('Delivery and assembly', 'Delivery and assembly', 'Delivery is free. Here is what is included and what to tell us before it arrives.') + `
 <section class="section"><div class="container narrow">
   <h2>What you pay</h2>
   <div class="table-wrap"><table class="t">
     <thead><tr><th>Situation</th><th>Charge</th></tr></thead>
     <tbody>
-      <tr><td>Delivery within 10 km of the showroom</td><td>Flat fee: ${todo('the flat delivery fee in rupees')}</td></tr>
-      <tr><td>Delivery beyond 10 km</td><td>Quoted for your address before you pay</td></tr>
-      <tr><td>Dismantling and reassembly needed (for example a wardrobe that must go to an upper floor)</td><td>Extra charge, quoted before delivery ${todo('typical range, or say "quoted case by case"')}</td></tr>
+      <tr><td>Delivery</td><td>Free</td></tr>
+      <tr><td>Dismantling and reassembly needed (for example a wardrobe that must go to an upper floor)</td><td>Call us and we will tell you before you buy</td></tr>
     </tbody></table></div>
-  <p>Please do not read "free delivery" into any older post or listing. The flat fee above is the position.</p>
   <h2>Assembly</h2>
   <p>A carpenter supports assembly at your home. Tell us the floor, whether there is a lift, and the width of the stairs and doors, so we can say before you buy whether a piece will fit through.</p>
   <h2>How long it takes</h2>
-  <p>${todo('lead time from payment to delivery, per partner, for in-stock pieces and for made-to-order pieces. Use real partner numbers, not hopeful ones')}</p>
+  <p>Call us on +91 95679 74697 and we will give you the timing for the piece you want.</p>
   <h2>On the day</h2>
   <ul>
     <li>Check the piece against what you saw at the showroom before signing the delivery note.</li>
@@ -272,7 +268,7 @@ add({
     <li>Delivery is arranged by the showroom ${todo('confirm who carries out delivery and who is responsible for damage in transit')}.</li>
   </ul>
   <h2>Where we deliver</h2>
-  <p>The flat fee covers a 10 km core zone around the showroom. Beyond that, ask us. ${todo('service area to publish, including whether Kollam and Kozhencheri are served, which the Facebook page lists today')}</p>
+  <p>Delivery is free. ${todo('any limit on the delivery area (for example distance from the showroom, or Kollam and Kozhencheri, which the Facebook page lists today) before this goes live')} Call us on +91 95679 74697 to check your address.</p>
 </div></section>` + cta('delivery', 'Want a delivery quote?', 'Send your area and the piece you are looking at.', "Hi, can you quote delivery to my address?");
   },
 });
@@ -291,7 +287,7 @@ add({
     <thead><tr><th>Partner</th><th>Covered</th><th>Period</th><th>Not covered</th></tr></thead>
     <tbody>
       <tr><td>Home Vibes Furniture &amp; Interiors, Powdikonam</td><td>${todo('written warranty terms')}</td><td>${todo('period')}</td><td>${todo('exclusions')}</td></tr>
-      <tr><td>Kazhakkoottam showroom</td><td>${todo('written warranty terms')}</td><td>${todo('period')}</td><td>${todo('exclusions')}</td></tr>
+      <tr><td>Kazhakkoottam partner</td><td>Call us on +91 95679 74697</td><td>Call us</td><td>Call us</td></tr>
     </tbody></table></div>
   <p>Ask for the warranty terms in writing on the invoice. Terms that exist only as a promise are hard to enforce later.</p>
   <h2>How to make a claim</h2>
@@ -322,13 +318,13 @@ const FAQ = [
   ['Does it cost more because of Nilambur Woods?', `Nilambur Woods is paid a commission by the shop, not by you. ${todo('confirm that listed prices are the same as the showroom invoice price')}`],
   ['Is the furniture solid wood? Is it Nilambur teak?', 'Each listing says what the shop declares. A "Declared" tag means the shop told us and we have not checked. An "Inspected" tag means we saw the piece or the timber bill, and we note the date. We make no wood-origin claim without one of these. See the <a href="/wood-guide/">wood guide</a>.'],
   ['Can I see the piece before buying?', 'Yes, that is the point. Visit a partner showroom. See <a href="/showrooms/">Partner showrooms</a>.'],
-  ['How much is delivery?', `A flat fee within 10 km of the showroom (${todo('amount')}), quoted beyond that, with an extra charge if dismantling and reassembly is needed. See <a href="/delivery/">Delivery and assembly</a>.`],
-  ['How long does delivery take?', `${todo('lead time for in-stock and for made-to-order pieces')}`],
+  ['How much is delivery?', `Delivery is free. Call us if a piece needs dismantling or reassembly. See <a href="/delivery/">Delivery and assembly</a>.`],
+  ['How long does delivery take?', 'Call us on +91 95679 74697 and we will give you the timing for the piece you want.'],
   ['Can I get a custom size or finish?', `${todo('each partner\'s policy on custom sizes and finishes, price impact and lead time')}`],
   ['What warranty do I get?', `Warranty comes from the showroom. ${todo('terms')} See <a href="/warranty/">Warranty and care</a>.`],
   ['Can I return or exchange a piece?', `${todo('partner policy on returns and exchanges for stock pieces and for made-to-order pieces')}`],
   ['What if something is damaged on delivery?', 'Note it on the delivery note, take photos, and message us the same day.'],
-  ['Do you do whole-flat furnishing?', 'Yes, we are setting up fixed-price packages for 1, 2 and 3 BHK flats. See <a href="/packages/">Flat packages</a>.'],
+  ['Do you do whole-flat furnishing?', 'Yes, we are setting up packages for 1, 2 and 3 BHK flats. Call us for a quote. See <a href="/packages/">Flat packages</a>.'],
   ['Who do I contact?', 'WhatsApp +91 95679 74697. It is the only number we use.'],
 ];
 add({
@@ -405,9 +401,9 @@ for (const n of [1, 2, 3]) {
   const p = PACKAGES[n];
   add({
     url: `/packages/${n}-bhk/`, title: `${n} BHK furniture package in Thiruvananthapuram`,
-    desc: `A fixed-price ${n} BHK furniture package for flats in Thiruvananthapuram: what is included, price band, lead time and how to order.`,
+    desc: `A ${n} BHK furniture package for flats in Thiruvananthapuram: what is included and how to get a quote by phone.`,
     build() {
-      return hero(`${n} BHK package`, `${n} BHK furniture package`, `Furnish a ${n} BHK flat from one list, with one price you can plan around.`, ['<a href="/packages/">Flat packages</a>']) + `
+      return hero(`${n} BHK package`, `${n} BHK furniture package`, `Furnish a ${n} BHK flat from one list. Call us for a quote.`, ['<a href="/packages/">Flat packages</a>']) + `
 <section class="section"><div class="container narrow">
   <p class="notice" style="margin-top:0">Draft: the room and item list below is a starting point to discuss with the partner. It is not an offer until the contents and price are confirmed. ${todo('the real package contents and what is a fixed price')}</p>
   <h2>What is in the package</h2>
@@ -415,9 +411,9 @@ for (const n of [1, 2, 3]) {
   <ul>${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
   <p>${todo('for each item: wood or material, size, finish, and Declared or Inspected tag')}</p>
   <h2>Price</h2>
-  <p>${todo(`${n} BHK package price or price band, and what it includes (delivery, assembly, GST)`)}</p>
+  <p>Call us on +91 95679 74697 for a quote. Delivery is free.</p>
   <h2>Lead time</h2>
-  <p>${todo('weeks from order to delivery, confirmed by the partner')}</p>
+  <p>Call us for the timing.</p>
   <h2>How it works</h2>
   <ol>
     <li>Message us your flat type and project.</li>
@@ -437,7 +433,7 @@ add({
     return hero('Flat packages', '1, 2 and 3 BHK furniture packages', 'See a total, not single pieces. Choose the flat size and see what is in it.') + `
 <section class="section"><div class="container">
   <div class="cards">
-${[1, 2, 3].map(n => `    <div class="card"><h3>${n} BHK</h3><p>${PACKAGES[n].rooms.join(', ')}.</p><p>Price: ${todo(n + ' BHK price band')}</p><div class="btn-row"><a class="btn ghost" href="/packages/${n}-bhk/">See the ${n} BHK package</a></div></div>`).join('\n')}
+${[1, 2, 3].map(n => `    <div class="card"><h3>${n} BHK</h3><p>${PACKAGES[n].rooms.join(', ')}.</p><p>Price: call for a quote</p><div class="btn-row"><a class="btn ghost" href="/packages/${n}-bhk/">See the ${n} BHK package</a></div></div>`).join('\n')}
   </div>
   <p class="notice">Packages are being finalised with our partner showrooms. Prices and contents on these pages are not final until the placeholders are filled.</p>
 </div></section>` + cta('packages', 'Not sure which package fits?', 'Tell us the flat size and your budget.', "Hi, which furniture package suits my flat?");
@@ -479,11 +475,11 @@ for (const pr of projects) {
   </ol>
   <h2>Packages for your flat</h2>
   <div class="cards">
-  ${types.length ? types.map(n => `<div class="card"><h3>${n} BHK</h3><p>${PACKAGES[n].rooms.join(', ')}.</p><p>Price: ${todo(n + ' BHK package price band')}</p><div class="btn-row"><a class="btn ghost" href="/packages/${n}-bhk/">See the ${n} BHK package</a></div></div>`).join('') : '<div class="card"><h3>1, 2 and 3 BHK</h3><p>We have not confirmed which flat types this project has. See all packages and pick the one that matches your flat.</p><div class="btn-row"><a class="btn ghost" href="/packages/">See all packages</a></div></div>'}
+  ${types.length ? types.map(n => `<div class="card"><h3>${n} BHK</h3><p>${PACKAGES[n].rooms.join(', ')}.</p><p>Price: call for a quote</p><div class="btn-row"><a class="btn ghost" href="/packages/${n}-bhk/">See the ${n} BHK package</a></div></div>`).join('') : '<div class="card"><h3>1, 2 and 3 BHK</h3><p>We have not confirmed which flat types this project has. See all packages and pick the one that matches your flat.</p><div class="btn-row"><a class="btn ghost" href="/packages/">See all packages</a></div></div>'}
   </div>
   ${types.length ? '<p>Only flat types this project has are listed.</p>' : ''}
   <h2>When to order</h2>
-  <p>Order roughly ${todo('weeks before handover, confirmed with the partner. The handoff suggested about 8 weeks, which is a guess')} before handover, so pieces are ready when you get the keys.</p>
+  <p>Call us a few weeks before handover and we will plan the timing with you, so pieces are ready when you get the keys.</p>
   <h2>See real work</h2>
   <div class="photo-slot">Two or three delivered-home photos, with the owner's permission, no faces or private interiors ${todo('photos')}</div>
   <h2>How it works</h2>
