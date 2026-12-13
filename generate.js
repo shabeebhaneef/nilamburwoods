@@ -13,7 +13,14 @@ if (!fs.existsSync(dataPath)) {
   process.exit(1);
 }
 
+// Listings come from two places:
+// - listings.json: the Google Sheet, rewritten by the GitHub Action every 6 hours
+// - data/showroom-listings.json: photos stored in this repo (images/listings/), never touched by the Action
+const localPath = path.join(__dirname, 'data', 'showroom-listings.json');
+const local = fs.existsSync(localPath) ? JSON.parse(fs.readFileSync(localPath, 'utf8')) : [];
+
 const listings = JSON.parse(fs.readFileSync(dataPath, 'utf8'))
+  .concat(local)
   .filter(p => p.status && p.status.trim().toLowerCase() === 'active')
   .filter(p => p.title && p.title.trim() !== '');
 
@@ -88,7 +95,7 @@ function buildCard(p) {
       <div class="property-card fade-up" data-type="${esc(type)}">
         <div class="card-image">
           ${imgs.map((src, idx) =>
-            `<img src="${src}" alt="${esc(p.title)}" loading="lazy" class="card-img${idx === 0 ? ' active' : ''}">`
+            `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy" class="card-img${idx === 0 ? ' active' : ''}">`
           ).join('\n          ')}
           ${imgs.length > 1 ? `
           <button class="img-nav prev" onclick="cycleImg(event,this,-1)" aria-label="Previous photo">‹</button>
@@ -103,7 +110,7 @@ function buildCard(p) {
             ${p.condition ? `<span class="card-condition">${esc(p.condition)}</span>` : ''}
           </div>
           <h3 class="card-title">${esc(p.title)}</h3>
-          <div class="card-price">${esc(p.price)}${p.price_label ? ` <small>${esc(p.price_label)}</small>` : ''}</div>
+          ${p.price || p.price_label ? `<div class="card-price">${esc(p.price)}${p.price_label ? ` <small>${esc(p.price_label)}</small>` : ''}</div>` : ''}
           <div class="card-specs">${specs}</div>
           <p class="card-desc">${descHtml(p.description)}</p>
           ${partnerLine}
