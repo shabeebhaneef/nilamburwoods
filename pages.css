@@ -92,6 +92,25 @@ details.faq p{margin:12px 0 0}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:28px;padding-top:18px;font-size:.78rem}
 .float-wa{position:fixed;right:20px;bottom:20px;width:56px;height:56px;background:var(--wa);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:90}
 .float-wa svg{width:28px;height:28px;fill:#fff}
-@media(max-width:700px){.footer-grid{grid-template-columns:1fr}.section{padding:44px 0}.nav-links{gap:14px}}
+@media(max-width:700px){.footer-grid{grid-template-columns:1fr}.section{padding:44px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .fineprint{font-size:.82rem;color:var(--muted);margin-top:6px}
+
+/* Phone and tablet menu (same switch point as the homepage) */
+.nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 11px;background:none;border:0;cursor:pointer}
+.nav-toggle span{display:block;height:2px;background:var(--obsidian);border-radius:1px;transition:transform .2s,opacity .2s}
+.nav-menu-cta{display:none}
+@media(max-width:1200px){
+  .nav-inner{flex-wrap:nowrap}
+  .nav-cta{display:none}
+  .nav-toggle{display:flex}
+  #site-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ivory);border-bottom:1px solid var(--border);box-shadow:0 10px 24px rgba(0,0,0,.08);max-height:calc(100vh - var(--nav-h));overflow-y:auto}
+  .nav.open #site-nav{display:block}
+  .nav-links{flex-direction:column;flex-wrap:nowrap;gap:0;padding:4px 24px 20px}
+  .nav-links a{display:block;padding:14px 0;font-size:.88rem;border-bottom:1px solid var(--border)}
+  .nav-menu-cta{display:block;margin-top:16px}
+  .nav-links .nav-menu-cta a{background:var(--gold);color:#fff;text-align:center;border:0;border-radius:2px}
+  .nav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav.open .nav-toggle span:nth-child(2){opacity:0}
+  .nav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
