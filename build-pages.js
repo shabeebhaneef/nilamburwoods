@@ -461,29 +461,9 @@ ${[1, 2, 3].map(n => `    <div class="card"><h3>${n} BHK</h3><p>${PACKAGES[n].ro
 });
 
 // ───────────────────────────── Project pages ─────────────────────────────
-const projects = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'projects.json'), 'utf8'));
-for (const pr of projects) {
-  add({
-    url: `/furnishing/${pr.slug}/`,
-    title: `Custom furnishing for ${pr.name} flat`,
-    desc: `Furniture for flats at ${pr.name}, ${pr.locality}: packages, a handover checklist and partner showrooms. Nilambur Woods is not affiliated with the builder.`,
-    noindex: !!pr.draft,
-    draft: !!pr.draft,
-    build() {
-      const types = (pr.flatTypes || []).map(Number).filter(n => PACKAGES[n]);
-      const ref = `project-${pr.slug}`;
-      return hero('Custom furnishing', `Custom furnishing for ${pr.name} flat`,
-        `Planning to furnish your new flat at ${esc(pr.name)}? See packages and visit a partner showroom.`, ['<a href="/furnishing/">New flats</a>']) + `
-<section class="section"><div class="container narrow">
-  ${pr.draft ? '<p class="callout"><strong>Draft page.</strong> Not indexed, not in the sitemap. Set "draft": false in data/projects.json after the details below are verified.</p>' : ''}
-  <p class="notice" style="margin-top:0">Nilambur Woods is an independent furniture listing service. We are not affiliated with ${esc(pr.builder)} or ${esc(pr.name)}. The project name is used only to say where the flats are.</p>
-  <h2>About this project</h2>
-  <p><strong>Locality:</strong> ${esc(pr.locality)}</p>
-  ${types.length ? `<p><strong>Flat types:</strong> ${types.map(n => n + ' BHK').join(', ')}</p>` : pr.draft ? `<p><strong>Flat types:</strong> ${todo('flat types')}</p>` : ''}
-  <p><strong>Promoter (as registered):</strong> ${esc(pr.builder)}</p>
-  ${pr.units ? `<p><strong>Size:</strong> ${esc(pr.units)}${pr.areaSqm ? `, about ${esc(pr.areaSqm)} sq m plot area` : ''} (from the K-RERA listing)</p>` : ''}
-  <p><strong>Handover:</strong> ${esc(pr.handover || '')} ${pr.source ? `<br><small>Source: ${esc(pr.source)}</small>` : todo('source for the handover date')}</p>
-  <h2>Handover checklist for a new flat</h2>
+// Flat types without the bracketed note, or '' when not confirmed.
+const typesShort = pr => (!pr.listedTypes || pr.listedTypes.startsWith('Not confirmed')) ? '' : pr.listedTypes.split(' (')[0];
+const CHECKLIST = `<h2 id="checklist">Handover checklist for a new flat</h2>
   <ol>
     <li>Measure every room, including door widths, lift size and stair width, so pieces can be carried in.</li>
     <li>Mark the position of power points, AC points, switches and any wall niches before choosing furniture.</li>
@@ -492,18 +472,41 @@ for (const pr of projects) {
     <li>Check where doors and windows open, and leave room for them.</li>
     <li>Check floor levels and leaks before delivery, especially in the monsoon.</li>
     <li>Ask the builder or association about lift timings, delivery rules and any charge for moving in.</li>
-  </ol>
+  </ol>`;
+const projects = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'projects.json'), 'utf8'));
+for (const pr of projects) {
+  add({
+    url: `/furnishing/${pr.slug}/`,
+    title: `Custom furnishing for ${pr.name} flat`,
+    desc: `Furniture for flats at ${pr.name}, ${pr.area || pr.locality}${typesShort(pr) ? ` (${typesShort(pr)})` : ''}: furnishing notes, packages and partner showrooms. Not affiliated with the builder.`,
+    noindex: !!pr.draft,
+    draft: !!pr.draft,
+    build() {
+      const types = (pr.flatTypes || []).map(Number).filter(n => PACKAGES[n]);
+      const ref = `project-${pr.slug}`;
+      return hero('Custom furnishing', `Custom furnishing for ${pr.name} flat`,
+        `Moving into ${esc(pr.name)}${pr.area ? ' in ' + esc(pr.area) : ''}? Notes for furnishing a flat here, and packages to start from.`, ['<a href="/furnishing/">New flats</a>']) + `
+<section class="section"><div class="container narrow">
+  ${pr.draft ? '<p class="callout"><strong>Draft page.</strong> Not indexed, not in the sitemap. Set "draft": false in data/projects.json after the details below are verified.</p>' : ''}
+  <p class="notice" style="margin-top:0">Nilambur Woods is an independent furniture listing service. We are not affiliated with ${esc(pr.builder)} or ${esc(pr.name)}. The project name is used only to say where the flats are.</p>
+  <h2>About ${esc(pr.name)}</h2>
+  ${pr.about ? `<p>${esc(pr.about)}</p>` : ''}
+  <p><strong>Area:</strong> ${esc(pr.area || pr.locality)}${pr.area ? ` <small>(K-RERA locality: ${esc(pr.locality)})</small>` : ''}</p>
+  ${pr.listedTypes ? `<p><strong>Flat types:</strong> ${esc(pr.listedTypes)}<br><small>Source: ${esc(pr.typesSource)}</small></p>` : types.length ? `<p><strong>Flat types:</strong> ${types.map(n => n + ' BHK').join(', ')}</p>` : pr.draft ? `<p><strong>Flat types:</strong> ${todo('flat types')}</p>` : ''}
+  <p><strong>Promoter (as registered):</strong> ${esc(pr.builder)}</p>
+  ${pr.units ? `<p><strong>Size:</strong> ${esc(pr.units)}${pr.areaSqm ? `, about ${esc(pr.areaSqm)} sq m plot area` : ''} (from the K-RERA listing)</p>` : ''}
+  <p><strong>Handover:</strong> ${esc(pr.handover || '')} ${pr.source ? `<br><small>Source: ${esc(pr.source)}</small>` : todo('source for the handover date')}</p>
+  ${pr.tips && pr.tips.length ? `<h2>Furnishing notes for ${esc(pr.name)}</h2>
+  <ul>${pr.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
   <h2>Packages for your flat</h2>
   <div class="cards">
   ${types.length ? types.map(n => `<div class="card"><h3>${n} BHK</h3><p>${PACKAGES[n].rooms.join(', ')}.</p><p>Price: call for a quote</p><div class="btn-row"><a class="btn ghost" href="/packages/${n}-bhk/">See the ${n} BHK package</a></div></div>`).join('') : '<div class="card"><h3>1, 2 and 3 BHK</h3><p>We have not confirmed which flat types this project has. See all packages and pick the one that matches your flat.</p><div class="btn-row"><a class="btn ghost" href="/packages/">See all packages</a></div></div>'}
   </div>
-  ${types.length ? '<p>Only flat types this project has are listed.</p>' : ''}
-  <h2>When to order</h2>
-  <p>Call us a few weeks before handover and we will plan the timing with you, so pieces are ready when you get the keys.</p>
+  ${types.length ? '<p>Packages shown match the flat types listed for this project. Yours is different? <a href="/packages/">See all packages</a>.</p>' : ''}
+  <p>Before you order, go through our <a href="/furnishing/#checklist">handover checklist</a>. Call us a few weeks before handover so pieces are ready when you get the keys.</p>
   ${pr.draft ? `<h2>See real work</h2>
   <div class="photo-slot">Two or three delivered-home photos, with the owner's permission, no faces or private interiors ${todo('photos')}</div>` : ''}
-  <h2>How it works</h2>
-  <p>Browse, visit a partner showroom, see the piece, pay at the showroom. Nothing is paid online. <a href="/how-it-works/">Read the full explanation</a>.</p>
+  <p>You see every piece at a partner showroom and pay there; nothing is paid online. <a href="/how-it-works/">How it works</a>.</p>
   <div class="btn-row"><a class="btn wa" href="${wa(ref, `Hi, I'm furnishing a flat at ${pr.name}. Please share details.`)}" target="_blank" rel="noopener">${WA_SVG.replace('<svg', '<svg width="18" height="18"')} Message us about ${esc(pr.name)}</a></div>
 </div></section>`;
     },
@@ -523,13 +526,14 @@ add({
   build() {
     const list = published.length
       ? `<div class="cards">
-${published.map(pr => `    <div class="card"><p class="eyebrow">${esc(pr.locality.replace(/, Thiruvananthapuram$/, ''))}</p><h3>${esc(pr.name)}</h3><p>Registered completion: ${esc(monthYear(pr.handoverISO))}</p><div class="btn-row"><a class="btn ghost" href="/furnishing/${pr.slug}/">Furnishing for ${esc(pr.name)}</a></div></div>`).join('\n')}
+${published.map(pr => `    <div class="card"><p class="eyebrow">${esc(pr.area || pr.locality.replace(/, Thiruvananthapuram$/, ''))}</p><h3>${esc(pr.name)}</h3><p>${typesShort(pr) ? esc(typesShort(pr)) + '. ' : ''}Registered completion: ${esc(monthYear(pr.handoverISO))}</p><div class="btn-row"><a class="btn ghost" href="/furnishing/${pr.slug}/">Furnishing for ${esc(pr.name)}</a></div></div>`).join('\n')}
   </div>
   <p class="notice">Completion dates are the dates registered with K-RERA. Builders can extend them. Nilambur Woods is not affiliated with any of these builders or projects; the names are used only to say where the flats are.</p>`
       : `<p>Project pages are being prepared. Tell us your project and handover month on WhatsApp and we will plan the furniture with you.</p>`;
     return hero('New flats', 'Furnishing a new flat', 'Getting the keys to a new flat soon? Find your project, see the packages and plan the furniture before handover.', ['<a href="/packages/">Flat packages</a>']) + `
 <section class="section"><div class="container">
   ${list}
+  ${CHECKLIST}
   <p>Your project is not listed? The <a href="/packages/">1, 2 and 3 BHK packages</a> work for any flat.</p>
   ${NEARBY_LINE}
 </div></section>` + cta('furnishing-index', 'Furnishing a new flat?', 'Tell us the project and the handover month.', "Hi, I'm furnishing a new flat. Can you help?");

@@ -4,65 +4,124 @@
     "name": "Arcon Elite",
     "builder": "Arcon Home Builders Pvt Ltd",
     "locality": "Sasthamangalam, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      3
+    ],
     "handoverISO": "2026-12-30",
     "handover": "30-12-2026 (registered completion date, unverified; dates can be extended)",
     "units": "12 units",
     "areaSqm": "766",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Sasthamangalam",
+    "listedTypes": "3 BHK (one site also lists a 4 BHK)",
+    "about": "A small building: the K-RERA listing shows 12 units. Small buildings usually have one lift and a narrow stair, so large pieces need planning before delivery day.",
+    "tips": [
+      "Measure the lift car and the turn at each landing before ordering a king bed or a long sofa.",
+      "A 3 BHK here usually needs a 6-seater dining set; check the dining space before choosing 8.",
+      "Ask the association which hours deliveries are allowed; small buildings often have one lift for everyone."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "stories-in-the-sky",
     "name": "Stories in the Sky",
     "builder": "iCloud Homes Pvt Ltd",
     "locality": "Cheruvakkal, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      2,
+      3,
+      4
+    ],
     "handoverISO": "2027-01-15",
     "handover": "15-01-2027 (registered completion date, unverified; dates can be extended)",
     "units": "96 units",
     "areaSqm": "4396",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Aakkulam",
+    "listedTypes": "2, 3 and 4 BHK",
+    "about": "Listed on property sites under Aakkulam (K-RERA lists the village as Cheruvakkal). A high-rise with 2, 3 and 4 BHK flats, so the same plan can need very different furniture.",
+    "tips": [
+      "In a high-rise, upper floors get more sun and wind: choose finishes that do not fade and keep pieces off the window wall.",
+      "For a 4 BHK, plan the bedrooms first and keep one room flexible as a study or guest room.",
+      "Aakkulam is close to the lake: humid months are hard on veneer and particle board, so solid wood with a sealed finish lasts better."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "ever-by-favourite-homes",
     "name": "Ever by Favourite Homes",
     "builder": "Favourite Constructions Pvt Ltd",
     "locality": "Thycaud, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      3
+    ],
     "handoverISO": "2027-02-26",
     "handover": "26-02-2027 (registered completion date, unverified; dates can be extended)",
     "units": "38 units",
     "areaSqm": "1821",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Vazhuthacaud",
+    "listedTypes": "3 and 4 BHK",
+    "about": "Listed on property sites under Vazhuthacaud (K-RERA lists Thycaud). Larger 3 and 4 BHK flats in the city centre.",
+    "tips": [
+      "Large living rooms look empty with a single 3-seater: plan a sofa set plus two accent chairs.",
+      "For a 4 BHK, we can plan the fourth room as a study or guest room; there is no standard 4 BHK package, so call for a quote.",
+      "Bigger flats usually have room for an 8-seater dining set; measure the clear space around the table first."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "illam-by-favourite-homes",
     "name": "Illam by Favourite Homes",
     "builder": "Favourite Constructions Pvt Ltd",
     "locality": "Thycaud, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      2,
+      3
+    ],
     "handoverISO": "2027-02-26",
     "handover": "26-02-2027 (registered completion date, unverified; dates can be extended)",
     "units": "27 units, 1 building",
     "areaSqm": "1195",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Thycaud",
+    "listedTypes": "2 and 3 BHK",
+    "about": "Listed under Thycaud and Vazhuthacaud, in the city centre. A builder project alongside Ever by Favourite Homes, with 2 and 3 BHK flats.",
+    "tips": [
+      "In a city-centre flat, low-maintenance finishes and easy-to-clean fabrics often matter more than extra pieces.",
+      "A 2 BHK here works with a 4-seater dining set and a wall-mounted TV unit to keep the floor clear.",
+      "Check whether bedroom wardrobes are built in by the builder before ordering loose wardrobes."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "grand-rosso",
     "name": "The Grand Rosso",
     "builder": "PNR Homes Pvt Ltd",
     "locality": "Uloor, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      2,
+      3
+    ],
     "handoverISO": "2027-02-28",
     "handover": "28-02-2027 (registered completion date, unverified; dates can be extended)",
     "units": "14 units",
     "areaSqm": "941",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Ulloor",
+    "listedTypes": "2 and 3 BHK",
+    "about": "Listed under Ulloor (one site lists Nalanchira), near the Medical College area. 2 and 3 BHK flats.",
+    "tips": [
+      "If older family members will live with you, choose firm, higher seats and leave clearance on both sides of the bed.",
+      "For a 2 BHK, a sofa-cum-bed in the living room gives an extra place for guests.",
+      "Plan one tall storage unit; 2 and 3 BHK flats of this size rarely have enough closet space."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "urbanscape-solitaire",
@@ -75,72 +134,142 @@
     "units": "62 residential and 1 commercial units",
     "areaSqm": "2065",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Vattiyoorkavu",
+    "listedTypes": "Not confirmed (one site lists 1 BHK)",
+    "about": "In Vattiyoorkavu, a residential area in the north-west of the city. We have not found two sources that agree on the flat types here, so we have not listed a package.",
+    "tips": [
+      "If your flat is a 1 BHK, choose a bed with storage and a compact 2-seater sofa to keep the living room usable.",
+      "Small flats benefit from wall-mounted shelves instead of a floor-standing showcase.",
+      "Tell us your flat type and we will suggest a package."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "vfive-life",
     "name": "VFive Life",
     "builder": "VFive Homes Pvt Ltd",
     "locality": "Kudappanakunnu, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      2,
+      3
+    ],
     "handoverISO": "2027-03-14",
     "handover": "14-03-2027 (registered completion date, unverified; dates can be extended)",
     "units": "130 units",
     "areaSqm": "3654",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Kudappanakunnu",
+    "listedTypes": "2 and 3 BHK",
+    "about": "Listed under Kudappanakunnu and Vazhayila, near Peroorkada. 2 and 3 BHK flats with shared facilities such as a gym and pool.",
+    "tips": [
+      "Some 3 BHK plans here are compact: a queen bed, not a king, usually fits the second and third bedrooms better.",
+      "A 4-seater dining set with an extendable top suits families who host on weekends.",
+      "Pick a TV unit with closed storage: it doubles as the living room cupboard."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "where-dreams-begin",
     "name": "Where Dreams Begin",
     "builder": "iCloud Homes Pvt Ltd",
     "locality": "Pattom, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      2,
+      3,
+      4
+    ],
     "handoverISO": "2027-03-30",
     "handover": "30-03-2027 (registered completion date, unverified; dates can be extended)",
     "units": "40 units",
     "areaSqm": "1586.37",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Pattom",
+    "listedTypes": "2, 3 and 4 BHK",
+    "about": "Described on property sites as a boutique high-rise in Pattom, in the centre of the city, with 2, 3 and 4 BHK flats.",
+    "tips": [
+      "In a central high-rise, plan around the balcony: a pair of outdoor-grade chairs is often the most used seat in the flat.",
+      "For a 4 BHK, keep the furniture style the same across rooms so the flat feels like one home.",
+      "Ask the builder about the service lift size; boutique towers sometimes have only passenger lifts."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "sowparnika-yara",
     "name": "Sowparnika Yara",
     "builder": "Sowparnika Supertech Pvt Ltd",
     "locality": "Attipra, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      2,
+      3
+    ],
     "handoverISO": "2027-04-30",
     "handover": "30-04-2027 (registered completion date, unverified; dates can be extended)",
     "units": "80 units",
     "areaSqm": "1830",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Kulathoor",
+    "listedTypes": "2 and 3 BHK",
+    "about": "Listed under Kulathoor, next to Technopark (K-RERA lists the village as Attipra). 2 and 3 BHK flats in a single building.",
+    "tips": [
+      "Many flats near Technopark have someone working from home: plan a proper desk and chair, not a dining-table office.",
+      "If the flat may be rented out later, choose durable, neutral pieces that suit tenants.",
+      "A 2 BHK here fits a 3+1 sofa arrangement and a 4-seater dining set."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "sowparnika-ista",
     "name": "Sowparnika Ista",
     "builder": "Sowparnika Projects and Infrastructure Pvt Ltd",
     "locality": "Uloor, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      2,
+      3
+    ],
     "handoverISO": "2027-04-30",
     "handover": "30-04-2027 (registered completion date, unverified; dates can be extended)",
     "units": "63 units",
     "areaSqm": "1738.13",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Ulloor",
+    "listedTypes": "2 and 3 BHK (one site also lists 1 and 4 BHK)",
+    "about": "Listed under Ulloor. A taller building with 2 and 3 BHK flats; one site also lists duplex units.",
+    "tips": [
+      "If you have a duplex, every large piece for the upper floor goes up the internal stair: measure its width and the turn.",
+      "Compact 2 BHK plans benefit from a bed with hydraulic storage in the main bedroom.",
+      "Choose one wall for the TV and plan seating around it before buying the sofa."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "dd-jal-darshan",
     "name": "DD Jal Darshan",
     "builder": "Desai Rachana Pvt Ltd",
     "locality": "Cheruvakkal, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      2,
+      3
+    ],
     "handoverISO": "2027-04-30",
     "handover": "30-04-2027 (registered completion date, unverified; dates can be extended)",
     "units": "70 units, 2 buildings",
     "areaSqm": "3875",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Aakkulam",
+    "listedTypes": "2 and 3 BHK",
+    "about": "Listed under Aakkulam (K-RERA lists the village as Cheruvakkal). 2 and 3 BHK flats in several sizes.",
+    "tips": [
+      "Near Aakkulam lake the air stays humid: keep wooden furniture a few inches off the walls so air can move behind it.",
+      "2 BHK flats here come in more than one size; send us your floor plan so we size the sofa and dining set to your plan.",
+      "Solid wood with a sealed finish handles damp months better than particle board."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "10-b-apartments",
@@ -153,137 +282,266 @@
     "units": "9 units",
     "areaSqm": "697",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Sasthamangalam",
+    "listedTypes": "Not confirmed (one site lists 3 BHK)",
+    "about": "In Sasthamangalam, an established residential area between Vellayambalam and Peroorkada. We found only one listing for this project, so we have not listed its flat types.",
+    "tips": [
+      "Send us your floor plan and we will suggest which package fits.",
+      "In older residential areas, delivery trucks may not reach the gate on narrow lanes; tell us the access when you call.",
+      "If your flat is a 3 BHK, see the 3 BHK package for a starting list."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "heather-felicity",
     "name": "Heather Felicity",
     "builder": "Heather Homes Pvt Ltd",
     "locality": "Kowdiar, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      2,
+      3
+    ],
     "handoverISO": "2027-06-28",
     "handover": "28-06-2027 (registered completion date, unverified; dates can be extended)",
     "units": "28 units",
     "areaSqm": "1121",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Kowdiar",
+    "listedTypes": "2, 3 and 4 BHK",
+    "about": "Listed under Kowdiar, one of the older upmarket residential areas of the city. 2, 3 and 4 BHK flats.",
+    "tips": [
+      "Larger flats in Kowdiar suit fewer, larger pieces: a solid-wood dining set and a good sofa matter more than filling every corner.",
+      "For a 4 BHK, there is no standard package; call us and we will plan the extra room with you.",
+      "Choose one wood tone for the whole flat; mixed tones look busy in bigger rooms."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "cordial-paradise",
     "name": "Cordial Paradise",
     "builder": "Cordial Homes Pvt Ltd",
     "locality": "Thirumala, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      2,
+      3
+    ],
     "handoverISO": "2027-07-11",
     "handover": "11-07-2027 (registered completion date, unverified; dates can be extended)",
     "units": "97 residential and 2 commercial units, 2 buildings",
     "areaSqm": "3238",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Poojappura",
+    "listedTypes": "2, 3 and 4 BHK",
+    "about": "Listed under Poojappura (K-RERA lists the village as Thirumala), a residential area on the south-west side of the city. A tall building with 2, 3 and 4 BHK flats.",
+    "tips": [
+      "In a tall building, book the lift with the association for delivery day; big items may need it for an hour or more.",
+      "For a 2 BHK, a 3-seater sofa plus one chair usually fits better than an L-shaped sofa.",
+      "Plan bedroom wardrobes first; they decide where the bed can go."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "cordial-layam",
     "name": "Cordial Layam",
     "builder": "Cordial Homes Pvt Ltd",
     "locality": "Sasthamangalam, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      2,
+      3
+    ],
     "handoverISO": "2027-07-11",
     "handover": "11-07-2027 (registered completion date, unverified; dates can be extended)",
     "units": "39 units",
     "areaSqm": "1423",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Sasthamangalam",
+    "listedTypes": "2 and 3 BHK",
+    "about": "In Sasthamangalam. Cordial Homes lists this project in two phases (Layam 1 and Layam 2) on property sites. 2 and 3 BHK flats.",
+    "tips": [
+      "Tell us which phase your flat is in; plans can differ between phases.",
+      "A 2 BHK in a mid-size building suits a 4-seater dining set and a compact sofa set.",
+      "Leave room for a study table in the second bedroom if anyone works or studies from home."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "asset-canzara",
     "name": "Asset Canzara",
     "builder": "Asset Homes Pvt Ltd",
     "locality": "Pangapara, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      2,
+      3
+    ],
     "handoverISO": "2027-07-31",
     "handover": "31-07-2027 (registered completion date, unverified; dates can be extended)",
     "units": "96 units",
     "areaSqm": "3021",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Karyavattom",
+    "listedTypes": "2 and 3 BHK (one site also lists 4 BHK)",
+    "about": "The builder describes it as near Technopark in Karyavattom (K-RERA lists Pangapara), with 96 apartments on 75 cents of land. Listed with 2 and 3 BHK flats.",
+    "tips": [
+      "With 96 flats, many owners move in at the same time; order early so your delivery is not stuck in the handover rush.",
+      "Near the university and Technopark, a study corner in the second bedroom is worth planning from the start.",
+      "Check delivery rules with the association; larger buildings often fix delivery hours."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "arcon-exotica",
     "name": "Arcon Exotica",
     "builder": "Arcon Home Builders Pvt Ltd",
     "locality": "Kadakampally, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      2,
+      3
+    ],
     "handoverISO": "2027-08-30",
     "handover": "30-08-2027 (registered completion date, unverified; dates can be extended)",
     "units": "55 units",
     "areaSqm": "2030",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Aakkulam",
+    "listedTypes": "2 and 3 BHK, plus 3 BHK duplex units",
+    "about": "Listed under Aakkulam (K-RERA lists Kadakampally). 2 and 3 BHK flats, plus some 3 BHK duplex units.",
+    "tips": [
+      "In a duplex, measure the internal stair before ordering beds and wardrobes for the upper floor; some pieces have to be assembled in the room.",
+      "Damp months near the lake are hard on veneers: choose solid wood with a sealed finish.",
+      "Send us your floor plan; 2 BHK, 3 BHK and duplex plans here need quite different lists."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "arcon-serene",
     "name": "Arcon Serene",
     "builder": "Arcon Home Builders Pvt Ltd",
     "locality": "Kowdiar, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      1,
+      2,
+      3
+    ],
     "handoverISO": "2027-10-30",
     "handover": "30-10-2027 (registered completion date, unverified; dates can be extended)",
     "units": "33 units",
     "areaSqm": "1168",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Kowdiar",
+    "listedTypes": "1, 2 and 3 BHK",
+    "about": "Listed under Kowdiar, with 1, 2 and 3 BHK flats in one project. That range is unusual for Kowdiar, so furniture needs differ a lot from flat to flat.",
+    "tips": [
+      "For a 1 BHK, a storage bed and a 2-seater sofa keep the flat usable.",
+      "For a 3 BHK, check whether the dining area is part of the living room; if it is, choose the dining set and sofa together.",
+      "Smaller flats in a central area are often rented out; neutral, durable pieces work for owners and tenants."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "the-park-view-by-favourite-homes",
     "name": "The Park View by Favourite Homes",
     "builder": "Favourite Constructions Pvt Ltd",
     "locality": "Attipra, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      2,
+      3
+    ],
     "handoverISO": "2027-10-30",
     "handover": "30-10-2027 (registered completion date, unverified; dates can be extended)",
     "units": "64 units",
     "areaSqm": "2220",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Kazhakkoottam",
+    "listedTypes": "2 and 3 BHK",
+    "about": "Listed under Kazhakkoottam (K-RERA lists Attipra), close to Technopark. 2 and 3 BHK flats.",
+    "tips": [
+      "Plan a work-from-home corner: a desk, a good chair and power nearby.",
+      "Some plans here are compact; a queen bed usually fits the second bedroom better than a king.",
+      "Owners who rent out flats near Technopark usually furnish fully; our packages cover that list."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "the-silicon-drive-by-favourite-homes",
     "name": "The Silicon Drive by Favourite Homes",
     "builder": "Favourite Constructions Pvt Ltd",
     "locality": "Pallipuram, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      2,
+      3
+    ],
     "handoverISO": "2027-10-30",
     "handover": "30-10-2027 (registered completion date, unverified; dates can be extended)",
     "units": "99 units",
     "areaSqm": "3104",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Pallippuram",
+    "listedTypes": "2 and 3 BHK, plus 3 BHK duplex units",
+    "about": "Listed under Pallippuram, north of Technopark on the Kazhakkoottam side. Mostly 2 BHK flats, with 3 BHK and duplex units.",
+    "tips": [
+      "Most flats here are 2 BHK: a sofa-cum-bed gives a third sleeping space for visiting family.",
+      "If you have a duplex, plan which pieces go upstairs and measure the stair first.",
+      "Choose pieces that come apart (beds, wardrobes); they are easier to move if you shift later."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "varma-suburban",
     "name": "Varma Suburban",
     "builder": "Varma Homes Pvt Ltd",
     "locality": "Menamkulam, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      2,
+      3
+    ],
     "handoverISO": "2027-10-30",
     "handover": "30-10-2027 (registered completion date, unverified; dates can be extended)",
     "units": "36 units",
     "areaSqm": "1688",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Menamkulam",
+    "listedTypes": "2 and 3 BHK",
+    "about": "Listed under Menamkulam, near Kazhakkoottam. 2 and 3 BHK flats in a single tower.",
+    "tips": [
+      "In a single-tower building, delivery days are easier to arrange; still book the lift with the association.",
+      "A 2 BHK here suits a 3+1+1 sofa set and a 4-seater dining set.",
+      "Plan curtains and light fittings with the furniture; they change how the rooms feel more than people expect."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "sfs-casabella",
     "name": "SFS Casabella",
     "builder": "Skyline Foundations and Structures Pvt Ltd",
     "locality": "Kowdiar, Thiruvananthapuram",
-    "flatTypes": [],
+    "flatTypes": [
+      3
+    ],
     "handoverISO": "2027-11-30",
     "handover": "30-11-2027 (registered completion date, unverified; dates can be extended)",
     "units": "29 units",
     "areaSqm": "1959",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Kowdiar",
+    "listedTypes": "3 and 4 BHK",
+    "about": "Described as boutique 3 and 4 BHK residences on the Pattom–Kuravankonam road in Kowdiar. Large flats in a small building.",
+    "tips": [
+      "Large rooms suit a few statement pieces: a solid-wood dining set and a full sofa set rather than many small items.",
+      "For a 4 BHK, there is no standard package; call us to plan the fourth room.",
+      "Ask whether the building has a service lift; boutique buildings sometimes do not, which limits the size of single pieces."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   },
   {
     "slug": "white-maanor",
@@ -296,6 +554,15 @@
     "units": "27 units",
     "areaSqm": "1486.42",
     "source": "K-RERA public project listing (rera.kerala.gov.in), checked 13-12-2026",
-    "draft": false
+    "draft": false,
+    "area": "Ambalathara",
+    "listedTypes": "Not confirmed (sites disagree)",
+    "about": "Listed under Ambalathara, south of the city centre near Manacaud (K-RERA lists Manacaud). Property sites disagree on the flat types, so we have not listed a package.",
+    "tips": [
+      "Send us your floor plan and flat type and we will suggest a package.",
+      "South-side areas near the coast are humid most of the year: sealed solid wood lasts longer than particle board.",
+      "Plan wardrobes first, then beds and loose furniture around them."
+    ],
+    "typesSource": "Property listing sites (ghar.tv, houssed.com and others), checked 13-12-2026; not confirmed with the builder"
   }
 ]
