@@ -116,13 +116,17 @@ ${body}
 `;
 }
 
-function hero(eyebrow, h1, lede, crumbs) {
+// Condition for free delivery, shown right under every "free delivery" mention (marked with *).
+const FREE_DELIVERY_TEXT = 'Free delivery is for 15 km around our partner showroom, on goods above ₹14,999.';
+const FREE_NOTE = `<p class="fineprint">* ${FREE_DELIVERY_TEXT}</p>`;
+
+function hero(eyebrow, h1, lede, crumbs, note = '') {
   const trail = ['<a href="/">Home</a>', ...(crumbs || []), esc(h1)].join(' / ');
   return `<section class="page-hero"><div class="container narrow">
   <p class="crumbs">${trail}</p>
   <p class="eyebrow">${esc(eyebrow)}</p>
   <h1>${esc(h1)}</h1>
-  <p class="lede">${lede}</p>
+  <p class="lede">${lede}</p>${note}
 </div></section>`;
 }
 function cta(ref, heading, text, msg) {
@@ -247,17 +251,18 @@ add({
 // ───────────────────────────── Delivery ─────────────────────────────
 add({
   url: '/delivery/', title: 'Delivery and assembly',
-  desc: 'How delivery works for furniture from Nilambur Woods partner showrooms: delivery is free, with any extra work for your home quoted by phone.',
+  desc: 'How delivery works for furniture from Nilambur Woods partner showrooms: free delivery within 15 km of our partner showroom on goods above ₹14,999, with any extra work for your home quoted by phone.',
   build() {
-    return hero('Delivery and assembly', 'Delivery and assembly', 'Delivery is free. Here is what is included and what to tell us before it arrives.') + `
+    return hero('Delivery and assembly', 'Delivery and assembly', 'Delivery is free*. Here is what is included and what to tell us before it arrives.', [], FREE_NOTE) + `
 <section class="section"><div class="container narrow">
   <h2>What you pay</h2>
   <div class="table-wrap"><table class="t">
     <thead><tr><th>Situation</th><th>Charge</th></tr></thead>
     <tbody>
-      <tr><td>Delivery</td><td>Free</td></tr>
+      <tr><td>Delivery</td><td>Free*</td></tr>
       <tr><td>Dismantling and reassembly needed (for example a wardrobe that must go to an upper floor)</td><td>Call us and we will tell you before you buy</td></tr>
     </tbody></table></div>
+  ${FREE_NOTE}
   <h2>Assembly</h2>
   <p>A carpenter supports assembly at your home. Tell us the floor, whether there is a lift, and the width of the stairs and doors, so we can say before you buy whether a piece will fit through.</p>
   <h2>How long it takes</h2>
@@ -269,7 +274,9 @@ add({
     <li>Delivery is arranged by the showroom ${todo('confirm who carries out delivery and who is responsible for damage in transit')}.</li>
   </ul>
   <h2>Where we deliver</h2>
-  <p>Delivery is free. ${todo('any limit on the delivery area (for example distance from the showroom, or Kollam and Kozhencheri, which the Facebook page lists today) before this goes live')} Call us on +91 95679 74697 to check your address.</p>
+  <p>Delivery is free*. Outside 15 km, or for smaller orders, call us on +91 95679 74697 and we will tell you the charge before you buy.</p>
+  ${FREE_NOTE}
+  <p>Call us on +91 95679 74697 to check your address.</p>
 </div></section>` + cta('delivery', 'Want a delivery quote?', 'Send your area and the piece you are looking at.', "Hi, can you quote delivery to my address?");
   },
 });
@@ -319,7 +326,7 @@ const FAQ = [
   ['Does it cost more because of Nilambur Woods?', `Nilambur Woods is paid a commission by the shop, not by you. ${todo('confirm that listed prices are the same as the showroom invoice price')}`],
   ['Is the furniture solid wood? Is it Nilambur teak?', 'Each listing says what the shop declares. A "Declared" tag means the shop told us and we have not checked. An "Inspected" tag means we saw the piece or the timber bill, and we note the date. We make no wood-origin claim without one of these. See the <a href="/wood-guide/">wood guide</a>.'],
   ['Can I see the piece before buying?', 'Yes, that is the point. Visit a partner showroom. See <a href="/showrooms/">Partner showrooms</a>.'],
-  ['How much is delivery?', `Delivery is free. Call us if a piece needs dismantling or reassembly. See <a href="/delivery/">Delivery and assembly</a>.`],
+  ['How much is delivery?', `Delivery is free*. Call us if a piece needs dismantling or reassembly. See <a href="/delivery/">Delivery and assembly</a>.</p>${FREE_NOTE.slice(0, -'</p>'.length)}`],
   ['How long does delivery take?', 'Call us on +91 95679 74697 and we will give you the timing for the piece you want.'],
   ['Can I get a custom size or finish?', `${todo('each partner\'s policy on custom sizes and finishes, price impact and lead time')}`],
   ['What warranty do I get?', `Warranty comes from the showroom. ${todo('terms')} See <a href="/warranty/">Warranty and care</a>.`],
@@ -360,11 +367,13 @@ add({
     <thead><tr><th>Wood</th><th>What people value it for</th><th>Keep in mind</th></tr></thead>
     <tbody>
       <tr><td>Teak</td><td>Durable, stable, good natural resistance to moisture and insects.</td><td>Expensive. Grade, age and source vary, which is why a bill matters.</td></tr>
-      <tr><td>Rosewood</td><td>Dense, dark and heavy, used for fine pieces.</td><td>Many rosewoods are restricted or costly. Ask for the species and the paperwork.</td></tr>
       <tr><td>Mahogany</td><td>Even grain, takes polish well.</td><td>"Mahogany" is sometimes used loosely for other woods. Ask for the species.</td></tr>
       <tr><td>Jackfruit (plavu)</td><td>Widely used in Kerala homes, works well for many pieces.</td><td>Needs good seasoning and treatment.</td></tr>
       <tr><td>Rubberwood</td><td>Plantation wood, affordable, takes finish well.</td><td>Needs proper treatment against insects and moisture. Fine indoors.</td></tr>
-    </tbody></table></div>
+      <tr><td>Acacia, earleaf (Acacia auriculiformis)</td><td>Widely grown in Kerala. Hard and fairly heavy, with brown heartwood and a visible grain. Used for beds, tables and doors.</td><td>The pale outer wood (sapwood) is less durable than the brown heartwood. Needs proper drying, or it can crack.</td></tr>
+      <tr><td>Acacia, mangium (Acacia mangium)</td><td>Fast-growing plantation wood. Lighter, easier to work and usually cheaper than earleaf acacia.</td><td>Softer and less durable than earleaf acacia. Needs treatment against insects and moisture.</td></tr>
+      <tr><td>Acacia, babul (karuvelam, Acacia nilotica)</td><td>Very hard, heavy and tough. Used for frames and parts that take wear.</td><td>Hard to work and can split. Usually available only in smaller sizes.</td></tr>    </tbody></table></div>
+  <p>"Acacia" on a label can mean any of these. Ask which acacia it is, and whether the piece is heartwood.</p>
   <p>${todo('which woods you actually list, and whether you hold timber bills, so this table can be cut to what you sell')}</p>
   <h2 id="checklist">What to check in the showroom</h2>
   <ol>
@@ -412,7 +421,8 @@ for (const n of [1, 2, 3]) {
   <ul>${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
   <p>${todo('for each item: wood or material, size, finish, and Declared or Inspected tag')}</p>
   <h2>Price</h2>
-  <p>Call us on +91 95679 74697 for a quote. Delivery is free.</p>
+  <p>Call us on +91 95679 74697 for a quote. Delivery is free*.</p>
+  ${FREE_NOTE}
   <h2>Lead time</h2>
   <p>Call us for the timing.</p>
   <h2>How it works</h2>
