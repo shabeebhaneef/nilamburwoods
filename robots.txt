@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nilamburwoods.in/sitemap.xml
+Sitemap: https://nilamburwoods.com/sitemap.xml
