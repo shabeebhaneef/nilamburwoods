@@ -421,7 +421,7 @@ for (const n of [1, 2, 3]) {
     build() {
       return hero(`${n} BHK package`, `${n} BHK furniture package`, `Furnish a ${n} BHK flat from one list. Call us for a quote.`, ['<a href="/packages/">Flat packages</a>']) + `
 <section class="section"><div class="container narrow">
-  <p class="notice" style="margin-top:0">Draft: the room and item list below is a starting point to discuss with the partner. It is not an offer until the contents and price are confirmed. ${todo('the real package contents and what is a fixed price')}</p>
+  <p class="notice" style="margin-top:0">Draft: the room and item list below is a starting point to discuss with the partner. It is not an offer until the contents and price are confirmed. ${todo('the real package contents')}</p>
   <h2>What is in the package</h2>
   <p><strong>Rooms:</strong> ${p.rooms.join(', ')}.</p>
   <ul>${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
@@ -446,16 +446,16 @@ for (const n of [1, 2, 3]) {
 }
 add({
   url: '/packages/', title: '1, 2 and 3 BHK furniture packages',
-  desc: 'Fixed-price furniture packages for 1, 2 and 3 BHK flats in Thiruvananthapuram from Nilambur Woods partner showrooms.',
+  desc: 'Furniture packages for 1, 2 and 3 BHK flats in Thiruvananthapuram from Nilambur Woods partner showrooms. Call for a quote.',
   build() {
-    return hero('Flat packages', '1, 2 and 3 BHK furniture packages', 'See a total, not single pieces. Choose the flat size and see what is in it.') + `
+    return hero('Flat packages', '1, 2 and 3 BHK furniture packages', 'Furnish the whole flat from one list instead of piece by piece. Choose the flat size, see what is in it, and call us for a quote.') + `
 <section class="section"><div class="container">
   <div class="cards">
 ${[1, 2, 3].map(n => `    <div class="card"><h3>${n} BHK</h3><p>${PACKAGES[n].rooms.join(', ')}.</p><p>Price: call for a quote</p><div class="btn-row"><a class="btn ghost" href="/packages/${n}-bhk/">See the ${n} BHK package</a></div></div>`).join('\n')}
   </div>
   <p>Moving into a new flat? Find your project under <a href="/furnishing/">New flats</a>.</p>
   ${NEARBY_LINE}
-  <p class="notice">Packages are being finalised with our partner showrooms. Prices and contents on these pages are not final until the placeholders are filled.</p>
+  <p class="notice">Packages are being finalised with our partner showrooms. The contents on these pages are a starting point, not a final offer.</p>
 </div></section>` + cta('packages', 'Not sure which package fits?', 'Tell us the flat size and your budget.', "Hi, which furniture package suits my flat?");
   },
 });
