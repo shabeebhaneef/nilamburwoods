@@ -107,7 +107,7 @@ ${body}
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">© ${YEAR} Nilambur Woods, Thiruvananthapuram, Kerala. WhatsApp +91 95679 74697.</div>
+    <div class="footer-bottom">© ${YEAR} Nilambur Woods, Thiruvananthapuram, Kerala. WhatsApp +91 95679 74697.<br>Based in Thiruvananthapuram. Apartment projects in ${NEARBY} on request.</div>
   </div>
 </footer>
 <a href="${wa('float-' + (url.replace(/\//g, '') || 'home'), "Hi, I'm browsing Nilambur Woods and have a question.")}" class="float-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${WA_SVG}</a>
@@ -115,6 +115,10 @@ ${body}
 </html>
 `;
 }
+
+// Nearby districts: apartment projects only, on request. Thiruvananthapuram stays the main focus.
+const NEARBY = 'Kollam, Kottayam and Kanyakumari districts';
+const NEARBY_LINE = `<p>Furnishing an apartment in ${NEARBY.replace(' districts', '')}? We take those projects on request. <a href="${wa('nearby-districts', "Hi, I'm furnishing an apartment outside Thiruvananthapuram.")}" target="_blank" rel="noopener">Message us</a>.</p>`;
 
 // Condition for free delivery, shown right under every "free delivery" mention (marked with *).
 const FREE_DELIVERY_TEXT = 'Free delivery is for 15 km around our partner showroom, on goods above ₹14,999.';
@@ -274,8 +278,9 @@ add({
     <li>Delivery is arranged by the showroom ${todo('confirm who carries out delivery and who is responsible for damage in transit')}.</li>
   </ul>
   <h2>Where we deliver</h2>
-  <p>Delivery is free*. Outside 15 km, or for smaller orders, call us on +91 95679 74697 and we will tell you the charge before you buy.</p>
+  <p><strong>Thiruvananthapuram:</strong> our home base. Delivery is free*. Outside 15 km, or for smaller orders, call us on +91 95679 74697 and we will tell you the charge before you buy.</p>
   ${FREE_NOTE}
+  <p><strong>${NEARBY}:</strong> we take on full apartment furnishing projects on request. Each one is planned case by case: call us with your flat and handover date, and we will tell you what we can do and the delivery cost.</p>
   <p>Call us on +91 95679 74697 to check your address.</p>
 </div></section>` + cta('delivery', 'Want a delivery quote?', 'Send your area and the piece you are looking at.', "Hi, can you quote delivery to my address?");
   },
@@ -333,6 +338,7 @@ const FAQ = [
   ['Can I return or exchange a piece?', `${todo('partner policy on returns and exchanges for stock pieces and for made-to-order pieces')}`],
   ['What if something is damaged on delivery?', 'Note it on the delivery note, take photos, and message us the same day.'],
   ['Do you do whole-flat furnishing?', 'Yes, we are setting up packages for 1, 2 and 3 BHK flats. Call us for a quote. See <a href="/packages/">Flat packages</a>, or find your project under <a href="/furnishing/">New flats</a>.'],
+  ['Do you work outside Thiruvananthapuram?', `Our showrooms and day-to-day work are in Thiruvananthapuram. For full apartment furnishing we also take projects in ${NEARBY}, case by case. Call us on +91 95679 74697.`],
   ['Who do I contact?', 'WhatsApp +91 95679 74697. It is the only number we use.'],
 ];
 add({
@@ -433,6 +439,7 @@ for (const n of [1, 2, 3]) {
     <li>Delivery and assembly are arranged by the showroom. See <a href="/delivery/">Delivery and assembly</a>.</li>
   </ol>
   <p>Looking at a specific project? Find it under <a href="/furnishing/">New flats</a>, or ask us on WhatsApp.</p>
+  ${NEARBY_LINE}
 </div></section>` + cta(`package-${n}bhk`, `Furnishing a ${n} BHK flat?`, 'Tell us the project and the handover month.', `Hi, I'm interested in the ${n} BHK package.`);
     },
   });
@@ -447,6 +454,7 @@ add({
 ${[1, 2, 3].map(n => `    <div class="card"><h3>${n} BHK</h3><p>${PACKAGES[n].rooms.join(', ')}.</p><p>Price: call for a quote</p><div class="btn-row"><a class="btn ghost" href="/packages/${n}-bhk/">See the ${n} BHK package</a></div></div>`).join('\n')}
   </div>
   <p>Moving into a new flat? Find your project under <a href="/furnishing/">New flats</a>.</p>
+  ${NEARBY_LINE}
   <p class="notice">Packages are being finalised with our partner showrooms. Prices and contents on these pages are not final until the placeholders are filled.</p>
 </div></section>` + cta('packages', 'Not sure which package fits?', 'Tell us the flat size and your budget.', "Hi, which furniture package suits my flat?");
   },
@@ -523,6 +531,7 @@ ${published.map(pr => `    <div class="card"><p class="eyebrow">${esc(pr.localit
 <section class="section"><div class="container">
   ${list}
   <p>Your project is not listed? The <a href="/packages/">1, 2 and 3 BHK packages</a> work for any flat.</p>
+  ${NEARBY_LINE}
 </div></section>` + cta('furnishing-index', 'Furnishing a new flat?', 'Tell us the project and the handover month.', "Hi, I'm furnishing a new flat. Can you help?");
   },
 });
