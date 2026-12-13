@@ -102,6 +102,7 @@ ${body}
           <li><a href="/showrooms/">Partner showrooms</a></li>
           <li><a href="/delivery/">Delivery and assembly</a></li>
           <li><a href="/packages/">1, 2 and 3 BHK packages</a></li>
+          <li><a href="/furnishing/">Furnishing a new flat</a></li>
           <li><a href="/about/">About</a></li>
         </ul>
       </div>
@@ -324,7 +325,7 @@ const FAQ = [
   ['What warranty do I get?', `Warranty comes from the showroom. ${todo('terms')} See <a href="/warranty/">Warranty and care</a>.`],
   ['Can I return or exchange a piece?', `${todo('partner policy on returns and exchanges for stock pieces and for made-to-order pieces')}`],
   ['What if something is damaged on delivery?', 'Note it on the delivery note, take photos, and message us the same day.'],
-  ['Do you do whole-flat furnishing?', 'Yes, we are setting up packages for 1, 2 and 3 BHK flats. Call us for a quote. See <a href="/packages/">Flat packages</a>.'],
+  ['Do you do whole-flat furnishing?', 'Yes, we are setting up packages for 1, 2 and 3 BHK flats. Call us for a quote. See <a href="/packages/">Flat packages</a>, or find your project under <a href="/furnishing/">New flats</a>.'],
   ['Who do I contact?', 'WhatsApp +91 95679 74697. It is the only number we use.'],
 ];
 add({
@@ -421,7 +422,7 @@ for (const n of [1, 2, 3]) {
     <li>Confirm the list and sizes, and pay at the showroom.</li>
     <li>Delivery and assembly are arranged by the showroom. See <a href="/delivery/">Delivery and assembly</a>.</li>
   </ol>
-  <p>Looking at a specific project? See <a href="/packages/">all packages</a> or ask us for the page for your project.</p>
+  <p>Looking at a specific project? Find it under <a href="/furnishing/">New flats</a>, or ask us on WhatsApp.</p>
 </div></section>` + cta(`package-${n}bhk`, `Furnishing a ${n} BHK flat?`, 'Tell us the project and the handover month.', `Hi, I'm interested in the ${n} BHK package.`);
     },
   });
@@ -435,6 +436,7 @@ add({
   <div class="cards">
 ${[1, 2, 3].map(n => `    <div class="card"><h3>${n} BHK</h3><p>${PACKAGES[n].rooms.join(', ')}.</p><p>Price: call for a quote</p><div class="btn-row"><a class="btn ghost" href="/packages/${n}-bhk/">See the ${n} BHK package</a></div></div>`).join('\n')}
   </div>
+  <p>Moving into a new flat? Find your project under <a href="/furnishing/">New flats</a>.</p>
   <p class="notice">Packages are being finalised with our partner showrooms. Prices and contents on these pages are not final until the placeholders are filled.</p>
 </div></section>` + cta('packages', 'Not sure which package fits?', 'Tell us the flat size and your budget.', "Hi, which furniture package suits my flat?");
   },
@@ -453,13 +455,13 @@ for (const pr of projects) {
       const types = (pr.flatTypes || []).map(Number).filter(n => PACKAGES[n]);
       const ref = `project-${pr.slug}`;
       return hero('Custom furnishing', `Custom furnishing for ${pr.name} flat`,
-        `Planning to furnish your new flat at ${esc(pr.name)}? See packages and visit a partner showroom.`, ['<a href="/packages/">Flat packages</a>']) + `
+        `Planning to furnish your new flat at ${esc(pr.name)}? See packages and visit a partner showroom.`, ['<a href="/furnishing/">New flats</a>']) + `
 <section class="section"><div class="container narrow">
   ${pr.draft ? '<p class="callout"><strong>Draft page.</strong> Not indexed, not in the sitemap. Set "draft": false in data/projects.json after the details below are verified.</p>' : ''}
   <p class="notice" style="margin-top:0">Nilambur Woods is an independent furniture listing service. We are not affiliated with ${esc(pr.builder)} or ${esc(pr.name)}. The project name is used only to say where the flats are.</p>
   <h2>About this project</h2>
   <p><strong>Locality:</strong> ${esc(pr.locality)}</p>
-  <p><strong>Flat types:</strong> ${types.length ? types.map(n => n + ' BHK').join(', ') : todo('flat types')}</p>
+  ${types.length ? `<p><strong>Flat types:</strong> ${types.map(n => n + ' BHK').join(', ')}</p>` : pr.draft ? `<p><strong>Flat types:</strong> ${todo('flat types')}</p>` : ''}
   <p><strong>Promoter (as registered):</strong> ${esc(pr.builder)}</p>
   ${pr.units ? `<p><strong>Size:</strong> ${esc(pr.units)}${pr.areaSqm ? `, about ${esc(pr.areaSqm)} sq m plot area` : ''} (from the K-RERA listing)</p>` : ''}
   <p><strong>Handover:</strong> ${esc(pr.handover || '')} ${pr.source ? `<br><small>Source: ${esc(pr.source)}</small>` : todo('source for the handover date')}</p>
@@ -480,8 +482,8 @@ for (const pr of projects) {
   ${types.length ? '<p>Only flat types this project has are listed.</p>' : ''}
   <h2>When to order</h2>
   <p>Call us a few weeks before handover and we will plan the timing with you, so pieces are ready when you get the keys.</p>
-  <h2>See real work</h2>
-  <div class="photo-slot">Two or three delivered-home photos, with the owner's permission, no faces or private interiors ${todo('photos')}</div>
+  ${pr.draft ? `<h2>See real work</h2>
+  <div class="photo-slot">Two or three delivered-home photos, with the owner's permission, no faces or private interiors ${todo('photos')}</div>` : ''}
   <h2>How it works</h2>
   <p>Browse, visit a partner showroom, see the piece, pay at the showroom. Nothing is paid online. <a href="/how-it-works/">Read the full explanation</a>.</p>
   <div class="btn-row"><a class="btn wa" href="${wa(ref, `Hi, I'm furnishing a flat at ${pr.name}. Please share details.`)}" target="_blank" rel="noopener">${WA_SVG.replace('<svg', '<svg width="18" height="18"')} Message us about ${esc(pr.name)}</a></div>
