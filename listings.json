@@ -1,5 +1,20 @@
 [
   {
+    "status": "Active",
+    "title": "Test Teak Wardrobe",
+    "category": "Sofa",
+    "material": "Nilambur Teak",
+    "condition": "New",
+    "price": "₹55,000",
+    "price_label": "",
+    "dimensions": "",
+    "finish": "",
+    "description": "Test listing with real photo upload to verify the pipeline.",
+    "youtube_url": "",
+    "partner": "Home Vibes Furniture & Interiors",
+    "photos": "https://drive.google.com/open?id=1lNjd0VnVr09XKvy--ZbO2LQwbq212aN5"
+  },
+  {
     "status": "",
     "title": "SOFA Mercury",
     "category": "Sofa",
