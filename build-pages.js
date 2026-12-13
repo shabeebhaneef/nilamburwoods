@@ -73,8 +73,9 @@ function layout({ url, title, desc, body, noindex = false, crumbs = [] }) {
 <header class="nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo">Nilambur<em>woods</em></a>
-    <nav aria-label="Main navigation"><ul class="nav-links">${nav}</ul></nav>
+    <nav id="site-nav" aria-label="Main navigation"><ul class="nav-links">${nav}<li class="nav-menu-cta"><a href="${wa('menu-' + url.replace(/\//g, ''), "Hi, I'd like to visit a partner showroom.")}" target="_blank" rel="noopener">Book a visit</a></li></ul></nav>
     <a class="nav-cta" href="${wa('nav-' + url.replace(/\//g, '') , "Hi, I'd like to visit a partner showroom.")}" target="_blank" rel="noopener">Book a visit</a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
   </div>
 </header>
 <main>
@@ -111,6 +112,20 @@ ${body}
   </div>
 </footer>
 <a href="${wa('float-' + (url.replace(/\//g, '') || 'home'), "Hi, I'm browsing Nilambur Woods and have a question.")}" class="float-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${WA_SVG}</a>
+<script>
+(function () {
+  var nav = document.querySelector('.nav'), btn = nav && nav.querySelector('.nav-toggle');
+  if (!btn) return;
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  btn.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+  nav.querySelectorAll('#site-nav a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); btn.focus(); } });
+})();
+</script>
 </body>
 </html>
 `;
