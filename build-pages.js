@@ -47,7 +47,11 @@ const NAV = [
   ['/about/', 'About'],
 ];
 
-function layout({ url, title, desc, body, noindex = false, crumbs = [] }) {
+// Structured data for search engines and AI tools. "<" is escaped so the JSON can never close the script tag.
+const ldJson = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+const plain = html => String(html).replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+function layout({ url, title, desc, body, noindex = false, crumbs = [], schema = [] }) {
   const canonical = `${SITE}${url}`;
   const nav = NAV.map(([href, label]) =>
     `<li><a href="${href}"${href === url ? ' aria-current="page"' : ''}>${label}</a></li>`).join('');
@@ -70,6 +74,7 @@ function layout({ url, title, desc, body, noindex = false, crumbs = [] }) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/pages.css">
+  ${schema.map(ldJson).join('\n  ')}
 </head>
 <body>
 <header class="nav">
@@ -337,7 +342,7 @@ const FAQ = [
   ['Who do I pay?', 'The partner showroom. The invoice comes from the showroom. Nilambur Woods does not collect money from customers.'],
   ['Does it cost more because of Nilambur Woods?', `Nilambur Woods is paid a commission by the shop, not by you. ${todo('confirm that listed prices are the same as the showroom invoice price')}`],
   ['Is the furniture solid wood? Is it Nilambur teak?', 'Each listing says what the shop declares. A "Declared" tag means the shop told us and we have not checked. An "Inspected" tag means we saw the piece or the timber bill, and we note the date. We make no wood-origin claim without one of these. See the <a href="/wood-guide/">wood guide</a>.'],
-  ['Can I see the piece before buying?', 'Yes, that is the point. Call us first on <a href="${TEL}">${PHONE}</a> and we will arrange a visit to the partner showroom that has it. See <a href="/showrooms/">Partner showrooms</a>.'],
+  ['Can I see the piece before buying?', `Yes, that is the point. Call us first on <a href="${TEL}">${PHONE}</a> and we will arrange a visit to the partner showroom that has it. See <a href="/showrooms/">Partner showrooms</a>.`],
   ['How much is delivery?', `Delivery is free*. Call us if a piece needs dismantling or reassembly. See <a href="/delivery/">Delivery and assembly</a>.</p>${FREE_NOTE.slice(0, -'</p>'.length)}`],
   ['How long does delivery take?', 'Call us on +91 95679 74697 and we will give you the timing for the piece you want.'],
   ['Can I get a custom size or finish?', `${todo('each partner\'s policy on custom sizes and finishes, price impact and lead time')}`],
@@ -350,6 +355,12 @@ const FAQ = [
 ];
 add({
   url: '/faq/', title: 'Frequently asked questions',
+  schema: () => [{
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: FAQ.filter(([, a]) => !a.includes('class="todo"')).map(([q, a]) => ({
+      '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) },
+    })),
+  }],
   desc: 'Answers on payment, delivery, wood, warranty, custom orders and returns for furniture from Nilambur Woods partner showrooms in Thiruvananthapuram.',
   build() {
     return hero('FAQ', 'Frequently asked questions', 'The questions people ask before they visit.') + `
@@ -551,7 +562,20 @@ ${published.map(pr => `    <div class="card"><p class="eyebrow">${esc(pr.area ||
 for (const pg of pages) {
   currentPage = pg.url;
   const body = pg.build();
-  const html = layout({ url: pg.url, title: pg.title, desc: pg.desc, body, noindex: pg.noindex });
+  // Breadcrumb trail from the URL: Home > parent section (if any) > this page
+  const parts = pg.url.split('/').filter(Boolean);
+  const trail = [['Home', '/']];
+  if (parts.length > 1) {
+    const parent = pages.find(p => p.url === '/' + parts[0] + '/');
+    if (parent) trail.push([parent.title, parent.url]);
+  }
+  trail.push([pg.title, pg.url]);
+  const breadcrumb = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: trail.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + u })),
+  };
+  const schema = [breadcrumb, ...(pg.schema ? pg.schema() : [])];
+  const html = layout({ url: pg.url, title: pg.title, desc: pg.desc, body, noindex: pg.noindex, schema });
   const dir = path.join(__dirname, pg.url.replace(/^\//, ''));
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
@@ -566,6 +590,28 @@ ${urls.map(u => `  <url>\n    <loc>${SITE}${u}</loc>\n    <changefreq>${u === '/
 `;
 fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemap, 'utf8');
 fs.writeFileSync(path.join(__dirname, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`, 'utf8');
+
+// llms.txt: a plain summary of the site for AI tools (https://llmstxt.org). Built from the page list so it stays in step.
+const listed = pages.filter(p => !p.draft && !p.noindex);
+const section = (heading, filter) => {
+  const rows = listed.filter(filter).map(p => `- [${p.title}](${SITE}${p.url}): ${p.desc}`);
+  return rows.length ? `## ${heading}\n\n${rows.join('\n')}\n` : '';
+};
+const llms = `# Nilambur Woods
+
+> Nilambur Woods is an independent listing and introduction service for solid-wood furniture in Thiruvananthapuram (Trivandrum), Kerala, India. Customers browse furniture online, call +91 95679 74697, and we arrange a visit to the partner showroom that has the piece, or a home visit. The customer sees the piece in person and pays the showroom directly; nothing is paid online. Showrooms pay Nilambur Woods a commission, so customers are not charged by us.
+
+- Phone and WhatsApp: +91 95679 74697 (the only number we use)
+- Area: Thiruvananthapuram; full apartment furnishing also taken in ${NEARBY}, case by case
+- Delivery: ${plain(FREE_DELIVERY_TEXT)}
+- Prices: not listed online; call for a quote
+- Furniture listings with photos: ${SITE}/#listings
+
+${section('About and how it works', p => ['/about/', '/how-it-works/', '/showrooms/', '/delivery/', '/warranty/', '/faq/'].includes(p.url))}
+${section('Guides', p => p.url === '/wood-guide/')}
+${section('Flat packages', p => p.url.startsWith('/packages/'))}
+${section('Furnishing for apartment projects', p => p.url.startsWith('/furnishing/'))}`;
+fs.writeFileSync(path.join(__dirname, 'llms.txt'), llms.replace(/\n{3,}/g, '\n\n'), 'utf8');
 
 console.log(`✅  Built ${pages.length} pages (${urls.length} in sitemap)`);
 console.log(`⚠️   ${todoCount} "To confirm" placeholders still to fill:`);

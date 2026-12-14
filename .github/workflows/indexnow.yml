@@ -1,0 +1,66 @@
+name: Notify search engines (IndexNow)
+
+# After a push to main changes pages, tell Bing (and other IndexNow engines,
+# which share submissions) which URLs changed. ChatGPT search and Copilot use Bing.
+# The listings Action pings the homepage itself, because pushes it makes with
+# GITHUB_TOKEN do not start this workflow.
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Submit every URL in the sitemap'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Work out changed URLs
+        id: urls
+        env:
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+          ALL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          if [ "$ALL" = "true" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#</\?loc>##g' > urls.txt
+          else
+            git diff --name-only "$BEFORE" "$SHA" -- '*.html' \
+              | grep -v -e '^index.template.html$' -e '^google' \
+              | sed -e 's#^index.html$##' -e 's#index.html$##' \
+              | sed 's#^#https://nilamburwoods.com/#' > urls.txt
+          fi
+          sort -u urls.txt -o urls.txt
+          echo "URLs to submit:"; cat urls.txt
+          echo "count=$(wc -l < urls.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for GitHub Pages to publish
+        if: steps.urls.outputs.count != '0'
+        run: sleep 150
+
+      - name: Submit to IndexNow
+        if: steps.urls.outputs.count != '0'
+        run: |
+          KEY=$(basename "$(ls ????????????????????????????????.txt | head -1)" .txt)
+          node -e '
+            const fs = require("fs");
+            const urlList = fs.readFileSync("urls.txt", "utf8").split("\n").filter(Boolean);
+            console.log(JSON.stringify({ host: "nilamburwoods.com", key: process.argv[1],
+              keyLocation: "https://nilamburwoods.com/" + process.argv[1] + ".txt", urlList }));
+          ' "$KEY" > body.json
+          code=$(curl -s -o resp.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @body.json)
+          echo "IndexNow answered HTTP $code"; cat resp.txt
+          case "$code" in 200|202) ;; *) exit 1 ;; esac
