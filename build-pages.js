@@ -240,8 +240,8 @@ add({
   <div class="card">
     <p class="eyebrow">Call us first</p>
     <h3><a href="${TEL}">${PHONE}</a></h3>
-    <p>Our partner showrooms are in Thiruvananthapuram. We do not list their addresses here, because the piece you want may be at a different showroom, or not on display that day.</p>
-    <p>Call us first. We confirm the piece is on display, tell you which showroom to visit, and let them know you are coming. If you cannot visit, we can arrange everything by phone.</p>
+    <p>Our partner showrooms are in several locations in and around Thiruvananthapuram.</p>
+    <p>Call us and tell us what you are looking for. Based on what you need, we will arrange a showroom visit or a home visit, and help with any other guidance along the way.</p>
     <div class="btn-row">
       <a class="btn" href="${TEL}">Call ${PHONE}</a>
       <a class="btn wa" href="${wa('showroom', "Hi, I'd like to visit a partner showroom.")}" target="_blank" rel="noopener">Message us on WhatsApp</a>
