@@ -4,8 +4,9 @@
  * FAQ, Wood guide, 1/2/3 BHK packages and the "Custom furnishing for [Project] flat"
  * pages) plus sitemap.xml. Run: node build-pages.js
  *
- * Facts we do not have yet are written with todo('...'), which renders a yellow
- * "To confirm" chip. The script lists them at the end. Search for todo( to fill them in.
+ * Facts we do not have yet are written with todo('...'). It shows nothing on the page
+ * (the owner chose no visible placeholders); the build log counts them per page.
+ * Search for todo( to fill them in.
  * Project pages come from data/projects.json (one entry = one page). Entries with
  * "draft": true are noindex and left out of the sitemap.
  *
@@ -24,7 +25,7 @@ let currentPage = '';
 function todo(text) {
   todoCount++;
   todosByPage[currentPage] = (todosByPage[currentPage] || 0) + 1;
-  return `<span class="todo">To confirm: ${text}</span>`;
+  return '';
 }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -184,10 +185,7 @@ add({
 <section class="section"><div class="container narrow">
   <h2>What we are</h2>
   <p>Nilambur Woods lists furniture from partner showrooms in Thiruvananthapuram. You browse here, then visit the showroom, see and touch the piece, and pay at the showroom. We are a listing and introduction service. We are not the shop, and we do not make the furniture.</p>
-  <h2>Why it exists</h2>
-  <p>${todo('founder story: why you started this, in your own words, two or three short paragraphs')}</p>
-  <div class="photo-slot">Photo of the founder goes here ${todo('a real photo, no stock image')}</div>
-  <h2>How we earn, in one line</h2>
+${todo('founder story and a real founder photo: add a "Why it exists" section here')}  <h2>How we earn, in one line</h2>
   <p>Each partner shop pays us a commission when a customer we introduced buys. You are not charged by us. The full explanation is on <a href="/how-it-works/">How it works</a>.</p>
   <h2>What we promise, and what we do not</h2>
   <ul>
@@ -224,9 +222,7 @@ add({
   <p>This website has no cart and no payment page. We never ask for an advance by UPI, transfer or card. If anyone claiming to be Nilambur Woods asks you to pay online, do not pay, and tell us on WhatsApp.</p>
   <h2>How Nilambur Woods earns money</h2>
   <p>When you buy from a partner showroom after we introduced you, the showroom pays Nilambur Woods a commission. The commission is paid by the shop out of its sale. We do not charge you a fee for the introduction.</p>
-  <div class="callout"><p>${todo('whether to publish the commission range (the hub records 5 to 8% of the invoice value excluding GST, with a 60 to 90 day attribution window) or only say "a commission". Written here without a number until you decide')}</p></div>
-  <p>${todo('confirm that the price you see on this site is the price on the showroom invoice, with no markup for the commission, before this sentence is published as fact')}</p>
-  <h2>Why we explain this</h2>
+${todo('decide whether to publish the commission range; confirm listed prices match the showroom invoice')}  <h2>Why we explain this</h2>
   <p>A listing service with a hidden business model is hard to trust. Knowing who pays whom is part of deciding whether our recommendations are fair, so we say it up front.</p>
   <h2>What we have and have not checked</h2>
   <p>Each listing carries one of two tags.</p>
@@ -252,8 +248,7 @@ add({
       <a class="btn wa" href="${wa('showroom', "Hi, I'd like to visit a partner showroom.")}" target="_blank" rel="noopener">Message us on WhatsApp</a>
     </div>
   </div>
-  <div class="photo-slot">Showroom photos ${todo('real photos of each showroom, taken with the shop owner\'s permission')}</div>
-  <h2>Before you go</h2>
+${todo('real photos of each showroom, taken with the shop owner\'s permission')}  <h2>Before you go</h2>
   <ul>
     <li>Call us first on <a href="${TEL}">${PHONE}</a> so we can confirm the piece is on display and who will meet you.</li>
     <li>Bring the room measurements, and photos of the room if you have them.</li>
@@ -288,7 +283,7 @@ add({
   <ul>
     <li>Check the piece against what you saw at the showroom before signing the delivery note.</li>
     <li>Note any scratch or damage on the delivery note and message us the same day.</li>
-    <li>Delivery is arranged by the showroom ${todo('confirm who carries out delivery and who is responsible for damage in transit')}.</li>
+    <li>Delivery is arranged by the showroom.${todo('confirm who carries out delivery and who is responsible for damage in transit')}</li>
   </ul>
   <h2>Where we deliver</h2>
   <p><strong>Thiruvananthapuram:</strong> our home base. Delivery is free*. Outside 15 km, or for smaller orders, call us on +91 95679 74697 and we will tell you the charge before you buy.</p>
@@ -309,18 +304,13 @@ add({
   <h2>Who handles a warranty claim</h2>
   <p>The sale is between you and the partner showroom, so warranty comes from the showroom. Nilambur Woods will help you reach the showroom and follow up if a claim is not answered. ${todo('confirm Nilambur Woods will follow up on claims, and how')}</p>
   <h2>What is covered</h2>
-  <div class="table-wrap"><table class="t">
-    <thead><tr><th>Partner</th><th>Covered</th><th>Period</th><th>Not covered</th></tr></thead>
-    <tbody>
-      <tr><td>Partner showrooms</td><td>${todo('written warranty terms')}</td><td>${todo('period')}</td><td>${todo('exclusions')}</td></tr>
-    </tbody></table></div>
+  <p>Warranty terms depend on the piece and the showroom. Call us on <a href="${TEL}">${PHONE}</a> and we will tell you what is covered, for how long, and what is not covered for the piece you want.${todo('written warranty terms, period and exclusions per partner')}</p>
   <p>Ask for the warranty terms in writing on the invoice. Terms that exist only as a promise are hard to enforce later.</p>
   <h2>How to make a claim</h2>
   <ol>
     <li>Take clear photos of the problem and of the piece as a whole.</li>
     <li>Keep the invoice. Message us on WhatsApp with the photos and invoice number.</li>
-    <li>${todo('claim steps and expected response time, from each partner')}</li>
-  </ol>
+${todo('claim steps and expected response time, from each partner')}  </ol>
   <h2>Looking after solid wood in Kerala</h2>
   <p>These are general care points for solid-wood furniture, not a warranty condition.</p>
   <ul>
@@ -329,7 +319,7 @@ add({
     <li><strong>Cleaning:</strong> wipe with a soft dry or slightly damp cloth, then dry. Avoid soaking, and avoid harsh chemical cleaners.</li>
     <li><strong>Spills and heat marks:</strong> wipe spills at once and use coasters and mats under hot items.</li>
     <li><strong>Termites:</strong> keep storage areas dry and check the back and underside of pieces now and then. If you see fine powder or mud trails, call a pest-control service early.</li>
-    <li><strong>Polish:</strong> ${todo('the polish or finish used by each partner and how often to refresh it')}</li>
+    <li><strong>Polish:</strong> ask the showroom which polish or finish was used and how often to refresh it.${todo('the polish or finish used by each partner')}</li>
   </ul>
   <p class="notice">Normal movement in solid wood, such as small seasonal gaps at joints, is not always a defect. Ask the showroom what to expect for the piece you are buying.</p>
 </div></section>` + cta('warranty', 'Need help with a claim?', 'Send us the photos and the invoice number.', "Hi, I need help with a warranty claim.");
@@ -345,9 +335,9 @@ const FAQ = [
   ['Can I see the piece before buying?', `Yes, that is the point. Call us first on <a href="${TEL}">${PHONE}</a> and we will arrange a visit to the partner showroom that has it. See <a href="/showrooms/">Partner showrooms</a>.`],
   ['How much is delivery?', `Delivery is free*. Call us if a piece needs dismantling or reassembly. See <a href="/delivery/">Delivery and assembly</a>.</p>${FREE_NOTE.slice(0, -'</p>'.length)}`],
   ['How long does delivery take?', 'Call us on +91 95679 74697 and we will give you the timing for the piece you want.'],
-  ['Can I get a custom size or finish?', `${todo('each partner\'s policy on custom sizes and finishes, price impact and lead time')}`],
-  ['What warranty do I get?', `Warranty comes from the showroom. ${todo('terms')} See <a href="/warranty/">Warranty and care</a>.`],
-  ['Can I return or exchange a piece?', `${todo('partner policy on returns and exchanges for stock pieces and for made-to-order pieces')}`],
+  ['Can I get a custom size or finish?', `Call us with the size and finish you want. We will check with the showroom and tell you the price and the time it takes.${todo('each partner\'s policy on custom sizes and finishes')}`],
+  ['What warranty do I get?', `Warranty comes from the showroom.${todo('terms')} See <a href="/warranty/">Warranty and care</a>.`],
+  ['Can I return or exchange a piece?', `Return and exchange terms are set by the showroom. Call us before you buy and we will confirm them for the piece you want.${todo('partner policy on returns and exchanges')}`],
   ['What if something is damaged on delivery?', 'Note it on the delivery note, take photos, and message us the same day.'],
   ['Do you do whole-flat furnishing?', 'Yes, we are setting up packages for 1, 2 and 3 BHK flats. Call us for a quote. See <a href="/packages/">Flat packages</a>, or find your project under <a href="/furnishing/">New flats</a>.'],
   ['Do you work outside Thiruvananthapuram?', `Our showrooms and day-to-day work are in Thiruvananthapuram. For full apartment furnishing we also take projects in ${NEARBY}, case by case. Call us on +91 95679 74697.`],
@@ -398,8 +388,7 @@ add({
       <tr><td>Acacia, mangium (Acacia mangium)</td><td>Fast-growing plantation wood. Lighter, easier to work and usually cheaper than earleaf acacia.</td><td>Softer and less durable than earleaf acacia. Needs treatment against insects and moisture.</td></tr>
       <tr><td>Acacia, babul (karuvelam, Acacia nilotica)</td><td>Very hard, heavy and tough. Used for frames and parts that take wear.</td><td>Hard to work and can split. Usually available only in smaller sizes.</td></tr>    </tbody></table></div>
   <p>"Acacia" on a label can mean any of these. Ask which acacia it is, and whether the piece is heartwood.</p>
-  <p>${todo('which woods you actually list, and whether you hold timber bills, so this table can be cut to what you sell')}</p>
-  <h2 id="checklist">What to check in the showroom</h2>
+${todo('which woods you actually list, and whether you hold timber bills')}  <h2 id="checklist">What to check in the showroom</h2>
   <ol>
     <li><strong>Joints:</strong> look for dovetail or mortise-and-tenon joints in drawers and frames, not only nails, staples or glue.</li>
     <li><strong>Grain and colour:</strong> panels on the same piece should match reasonably. Odd patches can mean filler or a different wood.</li>
@@ -443,8 +432,7 @@ for (const n of [1, 2, 3]) {
   <h2>What is in the package</h2>
   <p><strong>Rooms:</strong> ${p.rooms.join(', ')}.</p>
   <ul>${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
-  <p>${todo('for each item: wood or material, size, finish, and Declared or Inspected tag')}</p>
-  <h2>Price</h2>
+${todo('for each item: wood or material, size, finish, and Declared or Inspected tag')}  <h2>Price</h2>
   <p>Call us on +91 95679 74697 for a quote. Delivery is free*.</p>
   ${FREE_NOTE}
   <h2>Lead time</h2>
@@ -522,8 +510,6 @@ for (const pr of projects) {
   </div>
   ${types.length ? '<p>Packages shown match the flat types listed for this project. Yours is different? <a href="/packages/">See all packages</a>.</p>' : ''}
   <p>Before you order, go through our <a href="/furnishing/#checklist">handover checklist</a>. Call us a few weeks before handover so pieces are ready when you get the keys.</p>
-  ${pr.draft ? `<h2>See real work</h2>
-  <div class="photo-slot">Two or three delivered-home photos, with the owner's permission, no faces or private interiors ${todo('photos')}</div>` : ''}
   <p>You see every piece at a partner showroom and pay there; nothing is paid online. <a href="/how-it-works/">How it works</a>.</p>
   <div class="btn-row"><a class="btn wa" href="${wa(ref, `Hi, I'm furnishing a flat at ${pr.name}. Please share details.`)}" target="_blank" rel="noopener">${WA_SVG.replace('<svg', '<svg width="18" height="18"')} Message us about ${esc(pr.name)}</a></div>
 </div></section>`;
