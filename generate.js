@@ -19,8 +19,14 @@ if (!fs.existsSync(dataPath)) {
 const localPath = path.join(__dirname, 'data', 'showroom-listings.json');
 const local = fs.existsSync(localPath) ? JSON.parse(fs.readFileSync(localPath, 'utf8')) : [];
 
+// data/hidden-listings.json: titles never shown, whatever the Sheet says (for test rows and the like).
+const hiddenPath = path.join(__dirname, 'data', 'hidden-listings.json');
+const hidden = new Set((fs.existsSync(hiddenPath) ? JSON.parse(fs.readFileSync(hiddenPath, 'utf8')) : [])
+  .map(t => t.trim().toLowerCase()));
+
 const listings = JSON.parse(fs.readFileSync(dataPath, 'utf8'))
   .concat(local)
+  .filter(p => !hidden.has((p.title || '').trim().toLowerCase()))
   .filter(p => p.status && p.status.trim().toLowerCase() === 'active')
   .filter(p => p.title && p.title.trim() !== '');
 
