@@ -162,5 +162,20 @@ const now = new Date().toLocaleDateString('en-IN', {
 });
 html = html.replace(/<!-- LAST_UPDATED_PLACEHOLDER -->/g, now);
 
+// Structured data: the listings shown on the homepage, for search engines and AI tools.
+// A plain ItemList (no Product/price), since listings carry no public price.
+const absUrl = u => (u.startsWith('/') ? 'https://nilamburwoods.com' + u : u);
+const itemList = {
+  '@context': 'https://schema.org', '@type': 'ItemList',
+  name: 'Solid-wood furniture at Nilambur Woods partner showrooms, Thiruvananthapuram',
+  numberOfItems: listings.length,
+  itemListElement: listings.map((p, i) => {
+    const img = driveUrls(p.photos)[0];
+    return { '@type': 'ListItem', position: i + 1, name: p.title, ...(img ? { image: absUrl(img) } : {}) };
+  }),
+};
+html = html.replace('</head>', () =>
+  `  <script type="application/ld+json">${JSON.stringify(itemList).replace(/</g, '\\u003c')}</script>\n</head>`);
+
 fs.writeFileSync(path.join(__dirname, 'index.html'), html, 'utf8');
 console.log(`✅  index.html generated with ${listings.length} listings — ${now}`);
