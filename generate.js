@@ -92,9 +92,8 @@ function buildCard(p) {
     specChip('🎨', p.finish),
   ].filter(Boolean).join('');
 
-  const partnerLine = p.partner
-    ? `<div class="card-partner">📍 Available at <strong>${esc(p.partner)}</strong></div>`
-    : '';
+  // Every card points to the phone first; partner shop names are not shown (call-first policy).
+  const partnerLine = `<div class="card-partner">📞 <a href="tel:+919567974697"><strong>Call +91 95679 74697</strong></a>&nbsp;to see it at a partner showroom</div>`;
 
   return `
       <!-- ${esc(p.title)} -->

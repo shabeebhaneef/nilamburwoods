@@ -32,6 +32,8 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 function wa(ref, message) {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`${message} (ref: ${ref})`)}`;
 }
+const TEL = 'tel:+919567974697';
+const PHONE = '+91 95679 74697';
 const WA_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>`;
 
 const NAV = [
@@ -73,8 +75,8 @@ function layout({ url, title, desc, body, noindex = false, crumbs = [] }) {
 <header class="nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo">Nilambur<em>woods</em></a>
-    <nav id="site-nav" aria-label="Main navigation"><ul class="nav-links">${nav}<li class="nav-menu-cta"><a href="${wa('menu-' + url.replace(/\//g, ''), "Hi, I'd like to visit a partner showroom.")}" target="_blank" rel="noopener">Book a visit</a></li></ul></nav>
-    <a class="nav-cta" href="${wa('nav-' + url.replace(/\//g, '') , "Hi, I'd like to visit a partner showroom.")}" target="_blank" rel="noopener">Book a visit</a>
+    <nav id="site-nav" aria-label="Main navigation"><ul class="nav-links">${nav}<li class="nav-menu-cta"><a href="${TEL}">Call ${PHONE}</a></li></ul></nav>
+    <a class="nav-cta" href="${TEL}" aria-label="Call ${PHONE}">Call us</a>
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -108,7 +110,7 @@ ${body}
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">© ${YEAR} Nilambur Woods, Thiruvananthapuram, Kerala. WhatsApp +91 95679 74697.<br>Based in Thiruvananthapuram. Apartment projects in ${NEARBY} on request.</div>
+    <div class="footer-bottom">© ${YEAR} Nilambur Woods, Thiruvananthapuram, Kerala. Call or WhatsApp <a href="${TEL}">${PHONE}</a>.<br>Based in Thiruvananthapuram. Apartment projects in ${NEARBY} on request.</div>
   </div>
 </footer>
 <a href="${wa('float-' + (url.replace(/\//g, '') || 'home'), "Hi, I'm browsing Nilambur Woods and have a question.")}" class="float-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${WA_SVG}</a>
@@ -153,7 +155,7 @@ function cta(ref, heading, text, msg) {
   return `<section class="cta-band"><div class="container">
   <h2>${heading}</h2>
   <p>${text}</p>
-  <div class="btn-row"><a class="btn wa" href="${wa(ref, msg)}" target="_blank" rel="noopener">${WA_SVG.replace('<svg', '<svg width="18" height="18"')} Message us on WhatsApp</a></div>
+  <div class="btn-row"><a class="btn" href="${TEL}">Call ${PHONE}</a><a class="btn wa" href="${wa(ref, msg)}" target="_blank" rel="noopener">${WA_SVG.replace('<svg', '<svg width="18" height="18"')} Message us on WhatsApp</a></div>
 </div></section>`;
 }
 
@@ -192,7 +194,7 @@ add({
   <h2 id="dvi">Declared and Inspected</h2>
   ${DVI}
   <h2>Partners</h2>
-  <p>Our first partner is Home Vibes Furniture &amp; Interiors in Powdikonam. See all showrooms on the <a href="/showrooms/">Partner showrooms</a> page.</p>
+  <p>We work with partner showrooms in Thiruvananthapuram. Call us first on <a href="${TEL}">${PHONE}</a> and we will tell you which showroom has the piece and arrange your visit. See <a href="/showrooms/">Partner showrooms</a>.</p>
 </div></section>` + cta('about', 'Questions before you visit?', 'Message us on WhatsApp. A person replies.', "Hi, I have a question about Nilambur Woods.");
   },
 });
@@ -205,8 +207,9 @@ add({
     return hero('How it works', 'How it works', 'Browse online, see the piece in person, pay at the showroom. Nothing is paid online.') + `
 <section class="section"><div class="container">
   <ol class="steps">
-    <li><strong>Browse</strong>Look through the listings and the packages. Send us a WhatsApp message with the piece you like.</li>
-    <li><strong>Visit</strong>We point you to the partner showroom that has it. See the piece, check the joints and finish, and ask your questions.</li>
+    <li><strong>Browse</strong>Look through the listings and the packages, and note the piece you like.</li>
+    <li><strong>Call us first</strong>Call <a href="${TEL}">${PHONE}</a>. We confirm the piece is on display, tell you which partner showroom has it and arrange your visit.</li>
+    <li><strong>Visit</strong>Go to the showroom we arranged. See the piece, check the joints and finish, and ask your questions.</li>
     <li><strong>Pay at the showroom</strong>You pay the showroom directly, and the invoice comes from the showroom.</li>
     <li><strong>Delivery</strong>The showroom arranges delivery and assembly. See <a href="/delivery/">Delivery and assembly</a>.</li>
   </ol>
@@ -230,35 +233,24 @@ add({
 // ───────────────────────────── Showrooms ─────────────────────────────
 add({
   url: '/showrooms/', title: 'Partner showrooms in Thiruvananthapuram',
-  desc: 'Visit the Nilambur Woods partner showrooms: Home Vibes Furniture & Interiors in Powdikonam and a Kazhakkoottam partner. Call us to visit or to arrange everything by phone.',
+  desc: 'Nilambur Woods works with partner showrooms in Thiruvananthapuram. Call us first on +91 95679 74697: we confirm the piece is on display and arrange your visit.',
   build() {
-    return hero('Partner showrooms', 'Partner showrooms', 'Real places you can visit. See the piece, then decide.') + `
+    return hero('Partner showrooms', 'Partner showrooms', 'Call us first. We tell you where the piece is and arrange your visit.') + `
 <section class="section"><div class="container">
-  <div class="cards">
-    <div class="card">
-      <p class="eyebrow">Showroom 1</p>
-      <h3>Home Vibes Furniture &amp; Interiors</h3>
-      <p><strong>Area:</strong> Powdikonam, Thiruvananthapuram</p>
-      <p><strong>Address:</strong> Pothencode – Powdikonam Road, Powdikonam – Vattakarikkakom Rd, Uliyazhathura, Kerala 695587</p>
-      <p><strong>Hours:</strong> Monday to Saturday 10 AM to 8 PM; Sunday 10 AM to 6:30 PM ${todo('hours confirmed with the showroom, taken from the repo notes')}</p>
-      <div class="btn-row">
-        <a class="btn ghost" href="https://share.google/XdkMxh0AgZ0HCwKOA" target="_blank" rel="noopener">Open in Google Maps</a>
-        <a class="btn wa" href="${wa('showroom-powdikonam', "Hi, I'd like to visit the Powdikonam showroom.")}" target="_blank" rel="noopener">Plan a visit</a>
-      </div>
-    </div>
-    <div class="card">
-      <p class="eyebrow">Showroom 2</p>
-      <h3>Kazhakkoottam partner</h3>
-      <p>This partner works online and by phone. Call or message us on +91 95679 74697 and we will arrange everything.</p>
-      <div class="btn-row">
-        <a class="btn wa" href="${wa('showroom-kazhakkoottam', "Hi, I'd like to know about the Kazhakkoottam partner.")}" target="_blank" rel="noopener">Message us</a>
-      </div>
+  <div class="card">
+    <p class="eyebrow">Call us first</p>
+    <h3><a href="${TEL}">${PHONE}</a></h3>
+    <p>Our partner showrooms are in Thiruvananthapuram. We do not list their addresses here, because the piece you want may be at a different showroom, or not on display that day.</p>
+    <p>Call us first. We confirm the piece is on display, tell you which showroom to visit, and let them know you are coming. If you cannot visit, we can arrange everything by phone.</p>
+    <div class="btn-row">
+      <a class="btn" href="${TEL}">Call ${PHONE}</a>
+      <a class="btn wa" href="${wa('showroom', "Hi, I'd like to visit a partner showroom.")}" target="_blank" rel="noopener">Message us on WhatsApp</a>
     </div>
   </div>
   <div class="photo-slot">Showroom photos ${todo('real photos of each showroom, taken with the shop owner\'s permission')}</div>
   <h2>Before you go</h2>
   <ul>
-    <li>Message us on WhatsApp first so we can confirm the piece is on display and who will meet you.</li>
+    <li>Call us first on <a href="${TEL}">${PHONE}</a> so we can confirm the piece is on display and who will meet you.</li>
     <li>Bring the room measurements, and photos of the room if you have them.</li>
     <li>Use the checklist in the <a href="/wood-guide/#checklist">wood guide</a> to inspect the piece.</li>
     <li>You pay the showroom, not Nilambur Woods. See <a href="/how-it-works/">How it works</a>.</li>
@@ -315,8 +307,7 @@ add({
   <div class="table-wrap"><table class="t">
     <thead><tr><th>Partner</th><th>Covered</th><th>Period</th><th>Not covered</th></tr></thead>
     <tbody>
-      <tr><td>Home Vibes Furniture &amp; Interiors, Powdikonam</td><td>${todo('written warranty terms')}</td><td>${todo('period')}</td><td>${todo('exclusions')}</td></tr>
-      <tr><td>Kazhakkoottam partner</td><td>Call us on +91 95679 74697</td><td>Call us</td><td>Call us</td></tr>
+      <tr><td>Partner showrooms</td><td>${todo('written warranty terms')}</td><td>${todo('period')}</td><td>${todo('exclusions')}</td></tr>
     </tbody></table></div>
   <p>Ask for the warranty terms in writing on the invoice. Terms that exist only as a promise are hard to enforce later.</p>
   <h2>How to make a claim</h2>
@@ -346,7 +337,7 @@ const FAQ = [
   ['Who do I pay?', 'The partner showroom. The invoice comes from the showroom. Nilambur Woods does not collect money from customers.'],
   ['Does it cost more because of Nilambur Woods?', `Nilambur Woods is paid a commission by the shop, not by you. ${todo('confirm that listed prices are the same as the showroom invoice price')}`],
   ['Is the furniture solid wood? Is it Nilambur teak?', 'Each listing says what the shop declares. A "Declared" tag means the shop told us and we have not checked. An "Inspected" tag means we saw the piece or the timber bill, and we note the date. We make no wood-origin claim without one of these. See the <a href="/wood-guide/">wood guide</a>.'],
-  ['Can I see the piece before buying?', 'Yes, that is the point. Visit a partner showroom. See <a href="/showrooms/">Partner showrooms</a>.'],
+  ['Can I see the piece before buying?', 'Yes, that is the point. Call us first on <a href="${TEL}">${PHONE}</a> and we will arrange a visit to the partner showroom that has it. See <a href="/showrooms/">Partner showrooms</a>.'],
   ['How much is delivery?', `Delivery is free*. Call us if a piece needs dismantling or reassembly. See <a href="/delivery/">Delivery and assembly</a>.</p>${FREE_NOTE.slice(0, -'</p>'.length)}`],
   ['How long does delivery take?', 'Call us on +91 95679 74697 and we will give you the timing for the piece you want.'],
   ['Can I get a custom size or finish?', `${todo('each partner\'s policy on custom sizes and finishes, price impact and lead time')}`],
@@ -449,8 +440,8 @@ for (const n of [1, 2, 3]) {
   <p>Call us for the timing.</p>
   <h2>How it works</h2>
   <ol>
-    <li>Message us your flat type and project.</li>
-    <li>Visit the partner showroom and see the pieces.</li>
+    <li>Call us on <a href="${TEL}">${PHONE}</a> with your flat type and project.</li>
+    <li>Visit the partner showroom we arrange and see the pieces.</li>
     <li>Confirm the list and sizes, and pay at the showroom.</li>
     <li>Delivery and assembly are arranged by the showroom. See <a href="/delivery/">Delivery and assembly</a>.</li>
   </ol>
